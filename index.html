@@ -202,8 +202,60 @@
             animation: kenburns 16s ease-in-out infinite alternate;
             will-change: transform;
         }
+
         html {
             scrollbar-gutter: stable;
+        }
+
+        /* Movimiento panorámico de vaivén suave sobre una sola imagen */
+        @keyframes panScene {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(calc(-100% + 100cqw), 0, 0);
+            }
+        }
+
+        .pan-scene-wrapper {
+            container-type: inline-size;
+        }
+
+        .pan-scene-track {
+            position: relative;
+            height: 100%;
+            width: max-content;
+            animation: panScene 50s linear infinite alternate;
+            will-change: transform;
+        }
+
+        .pan-scene-wrapper:hover .pan-scene-track {
+            animation-play-state: paused;
+        }
+
+        /* Estilo de cada etiqueta flotante */
+        .pan-dish-label {
+            position: absolute;
+            transform: translate(-3px, -50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: 'Noto Serif SC';
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.75);
+        }
+
+        .pan-dish-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 1px 4px rgba(0, 0, 0, 0.8);
+            flex-shrink: 0;
         }
     </style>
 </head>
@@ -281,57 +333,158 @@
                 <span data-i18n="hoursValue" class="text-sm font-semibold text-stone-800">Martes a Domingo · 13:00 – 23:00</span>
             </div>
 
-            <!-- Apartado de descripción (recuadro blanco a ancho completo sin márgenes) -->
-            <div class="w-full bg-white border-y border-stone-200/80 py-8 sm:py-10 px-4">
+            <!-- Apartado de descripción del restaurante (recuadro blanco a ancho completo sin márgenes) -->
+            <div class="w-full bg-white border-y border-stone-200/80 py-9 sm:py-0 px-4">
                 <div class="max-w-3xl mx-auto text-center space-y-3">
                     <span class="inline-block w-8 h-0.5 bg-wuwei-red rounded-full"></span>
-                    <h2 data-i18n="aboutTitle" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                    <h2 data-i18n="aboutTitleRest" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">
                         Nuestro restaurante
                     </h2>
-                    <p data-i18n="aboutDesc" class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                    <p data-i18n="aboutDescRest" class="text-sm sm:text-base text-stone-600 leading-relaxed">
                         En WUWEI (五味) rendimos homenaje a la tradición culinaria asiática combinando recetas chinas auténticas con propuestas de cocina fusión contemporánea. Situados en el Centro Comercial Guadalmina III, en San Pedro Alcántara, creamos un espacio acogedor y moderno donde la frescura del producto y el cuidado en cada detalle marcan la diferencia.
                     </p>
                 </div>
             </div>
 
-                <div class="max-w-5xl mx-auto">
-                     <!-- 2. Tres Botones Principales: Carta, Para llevar, Reservar -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 bg-wuwei-red text-white shadow-md rounded-none sm:rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/15">
-                        <!-- Botón Carta -->
-                        <button onclick="navigateTo('carta')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
-                            <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                            <div class="flex-1">
-                                <span data-i18n="btnMenu" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Carta</span>
-                                <span data-i18n="btnMenuSub" class="block text-xs text-red-100 mt-0.5">Platos y alérgenos</span>
-                            </div>
-                            <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                        </button>
+            <!-- Banner panorámico con movimiento de vaivén sobre una sola imagen -->
+            <div class="pan-scene-wrapper w-full overflow-hidden shadow-sm mb-3 h-72 sm:h-96 relative bg-stone-900 select-none">
+                <div class="pan-scene-track">
+                    <img 
+                        src="Imagenes/panoramica.jpg" 
+                        alt="Carta Wuwei" 
+                        class="h-full w-auto max-w-none block">
 
-                        <!-- Botón Para llevar -->
-                        <button onclick="navigateTo('takeaway')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
-                            <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                            <div class="flex-1">
-                                <span data-i18n="btnTakeaway" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Para llevar</span>
-                                <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100 mt-0.5">Pedir para recoger</span>
-                            </div>
-                            <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                        </button>
-
-                        <!-- Botón Reservar -->
-                        <button onclick="navigateTo('reservar')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
-                            <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                            <div class="flex-1">
-                                <span data-i18n="btnReserve" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Reservar</span>
-                                <span data-i18n="btnReserveSub" class="block text-xs text-red-100 mt-0.5">Reserva tu mesa</span>
-                            </div>
-                            <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                        </button>
+                    <!-- 1. Sopa wonton (arriba izquierda) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 9.5%; top: 85%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="sopa-wonton">Sopa wonton</span>
                     </div>
-                </div> 
 
-            <div class="max-w-5xl mx-auto py-6 space-y-6">
+                    <!-- 2. Edamame (arriba izquierda) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 11.25%; top: 26.5%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="edamame">Edamame</span>
+                    </div>
+
+                    <!-- 3. Rollitos de Primavera (arriba) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 17%; top: 29%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="rollitos-pollo">Rollitos primavera de pollo (3 ud.)</span>
+                    </div>
+
+                    <!-- 4. Gyozas a la Plancha (arriba) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 31%; top: 11%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="gyozas-pollo">Gyozas de pollo (5 ud.)</span>
+                    </div>
+
+                    <!-- 5. Shengjian bao (abajo) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 36.5%; top: 95%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="shengjian-bao">Shengjian bao (4 ud.)</span>
+                    </div>
+
+                    <!-- 6. Hakao (arriba) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 41%; top: 13%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="hakao">Hakao de langostino (4 ud.)</span>
+                    </div>
+
+                    <!-- 7. Rollitos Vietnamitas (abajo) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 44%; top: 36%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="rollitos-vietnamitas">Rollitos vietnamitas de cerdo (4 ud.)</span>
+                    </div>
+
+                    <!-- 8. Solomillo de ternera al WOK (arriba) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 51%; top: 90%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="solomillo-wok">Solomillo de ternera al WOK</span>
+                    </div>
+
+                    <!-- 9. Lubina al Vapor (arriba) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 66%; top: 11%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="lubina-vapor">Lubina al vapor</span>
+                    </div>
+
+                    <!-- 10. Pollo Agridulce (abajo) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 70%; top: 38%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="pollo-agridulce">Pollo agridulce</span>
+                    </div>
+
+                    <!-- 11. Pato Pekín (arriba) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 84%; top: 20.75%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="pato-pekin">Pato Pekín</span>
+                    </div>
+
+                    <!-- 12. Pad krapow (abajo derecha) -->
+                    <div class="pan-dish-label pointer-events-none" style="left: 93.5%; top: 87%;">
+                        <span class="pan-dish-dot"></span>
+                        <span data-dish-id="pad-krapow">Pad Krapow</span>
+                    </div>
+                </div>
+
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-black/30 to-transparent"></div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-black/30 to-transparent"></div>
+            </div>
+
+            <!-- Apartado de descripción de la cocina (recuadro blanco a ancho completo sin márgenes) -->
+            <div class="w-full bg-white border-y border-stone-200/80 py-9 sm:py-0 px-4">
+                <div class="max-w-3xl mx-auto text-center space-y-3">
+                    <span class="inline-block w-8 h-0.5 bg-wuwei-red rounded-full"></span>
+                    <h2 data-i18n="aboutTitleFood" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                        Nuestra cocina
+                    </h2>
+                    <p data-i18n="aboutDescFood1" class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                        El nombre Wuwei (五味) hace referencia a los cinco sabores fundamentales de la gastronomía china: dulce, ácido, salado, amargo y picante. Nosotros trabajamos cada plato buscando esa armonía utilizando técncas tradicionales con un toque actual.  
+                    </p>
+                    <p data-i18n="aboutDescFood2" class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                        Creemos que la buena mesa debe ser inclusiva. Por ello, nuestra carta ofrece una amplia selección de platos vegetarianos y veganos, así como opciones halal, acompañados de una cuidada carta de vinos, cócteles y bebidas tradicionales.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto">
+                 <!-- 2. Tres Botones Principales: Carta, Para llevar, Reservar -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 bg-wuwei-red text-white shadow-md rounded-none sm:rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+                    <!-- Botón Carta -->
+                    <button onclick="navigateTo('carta')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                        <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <div class="flex-1">
+                            <span data-i18n="btnMenu" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Carta</span>
+                            <span data-i18n="btnMenuSub" class="block text-xs text-red-100 mt-0.5">Platos y alérgenos</span>
+                        </div>
+                        <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <!-- Botón Para llevar -->
+                    <button onclick="navigateTo('takeaway')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                        <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <div class="flex-1">
+                            <span data-i18n="btnTakeaway" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Para llevar</span>
+                            <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100 mt-0.5">Pedir para recoger</span>
+                        </div>
+                        <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <!-- Botón Reservar -->
+                    <button onclick="navigateTo('reservar')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                        <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <div class="flex-1">
+                            <span data-i18n="btnReserve" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Reservar</span>
+                            <span data-i18n="btnReserveSub" class="block text-xs text-red-100 mt-0.5">Reserva tu mesa</span>
+                        </div>
+                        <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div> 
+
+            <div class="w-full bg-white border-y border-stone-200/80 py-4 sm:py-10 px-4">
                 <!-- 3. Teléfono, Dirección clicable a Google Maps y Cuadro con Mapa incrustado -->
-                <div class="bg-white border border-stone-200 p-5 sm:p-6 shadow-xs space-y-5">
+                <div class="space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <!-- Teléfono -->
                         <a href="tel:+34690284370" class="flex items-start gap-3.5 p-4 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200/80 transition-colors group">
@@ -744,7 +897,7 @@
         BOTÓN HAMBURGUESA FLOTANTE INFERIOR DERECHO
     ====================================================================== -->
     <button type="button" id="floating-nav-btn" onclick="openNavMenu()" aria-label="Abrir menú"
-        class="fixed bottom-5 right-4 z-40 w-13 h-13 p-3.5 rounded-full bg-wuwei-red hover:bg-wuwei-redDark active:scale-95 text-white flex items-center justify-center shadow-xl border border-white/25 transition-all">
+        class="fixed bottom-3 right-4 z-40 w-13 h-13 p-3.5 rounded-full bg-wuwei-red hover:bg-wuwei-redDark active:scale-95 text-white flex items-center justify-center shadow-xl border border-white/25 transition-all">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -938,6 +1091,11 @@
                 legalFooterLink: "Aviso Legal y Privacidad / Uso de almacenamiento local",
                 legalModalTitle: "Aviso Legal y Privacidad",
                 legalCloseBtn: "Cerrar",
+                aboutTitleRest: "Nuestro restaurante",
+                aboutDescRest: "En WUWEI (五味) rendimos homenaje a la tradición culinaria asiática combinando recetas chinas auténticas con propuestas de cocina fusión contemporánea. Situados en el Centro Comercial Guadalmina III, en San Pedro Alcántara, creamos un espacio acogedor y moderno donde la frescura del producto y el cuidado en cada detalle marcan la diferencia.",
+                aobutTitleFood: "Nuestra comida",
+                aboutDescFood1: "El nombre Wuwei (五味) hace referencia a los cinco sabores fundamentales de la gastronomía china: dulce, ácido, salado, amargo y picante. Nosotros trabajamos cada plato buscando esa armonía utilizando técncas tradicionales con un toque actual.  ",
+                aboutDescFood2: "Creemos que la buena mesa debe ser inclusiva. Por ello, nuestra carta ofrece una amplia selección de platos vegetarianos y veganos, así como opciones halal, acompañados de una cuidada carta de vinos, cócteles y bebidas tradicionales."
             },
             en: {
                 subtitleHome: "San Pedro Alcántara",
@@ -1005,6 +1163,11 @@
                 legalFooterLink: "Legal Notice & Privacy / Local Storage Use",
                 legalModalTitle: "Legal Notice & Privacy",
                 legalCloseBtn: "Close",
+                aboutTitleRest: "Our Restaurant",
+                aboutDescRest: "At WUWEI (五味), we pay tribute to Asian culinary tradition by combining authentic Chinese recipes with contemporary fusion cuisine. Located in the Guadalmina III Shopping Center in San Pedro Alcántara, we have created a warm, modern space where fresh ingredients and attention to every detail make all the difference.",
+                aobutTitleFood: "Our Cuisine",
+                aboutDescFood1: "The name Wuwei (五味) refers to the five fundamental flavors of Chinese gastronomy: sweet, sour, salty, bitter, and spicy. We craft each dish in pursuit of this harmony, using traditional techniques with a modern twist.",
+                aboutDescFood2: "We believe great dining should be inclusive. That is why our menu features a wide selection of vegetarian and vegan dishes, as well as halal options, paired with a curated wine list, cocktails, and traditional beverages."
             },
             fr: {
                 subtitleHome: "San Pedro Alcántara",
@@ -1072,6 +1235,11 @@
                 legalFooterLink: "Mentions Légales & Confidentialité / Stockage local",
                 legalModalTitle: "Mentions Légales & Confidentialité",
                 legalCloseBtn: "Fermer",
+                aboutTitleRest: "Notre restaurant",
+                aboutDescRest: "Chez WUWEI (五味), nous rendons hommage à la tradition culinaire asiatique en associant d'authentiques recettes chinoises à des créations de cuisine fusion contemporaine. Situés dans le centre commercial Guadalmina III, à San Pedro Alcántara, nous avons conçu un espace chaleureux et moderne où la fraîcheur des produits et le souci du détail font toute la différence.",
+                aobutTitleFood: "Notre cuisine",
+                aboutDescFood1: "Le nom Wuwei (五味) fait référence aux cinq saveurs fondamentales de la gastronomie chinoise : le sucré, l'acide, le salé, l'amer et le piquant. Nous élaborons chaque plat en recherchant cette harmonie, à travers des techniques traditionnelles revisitées avec une touche contemporaine.",
+                aboutDescFood2: "Nous sommes convaincus que la bonne table doit être ouverte à tous. C'est pourquoi notre carte propose un large choix de plats végétariens et véganes, ainsi que des options halal, accompagnés d'une sélection soignée de vins, de cocktails et de boissons traditionnelles."
             },
             zh: {
                 subtitleHome: "圣佩德罗·阿尔坎塔拉",
@@ -1139,6 +1307,11 @@
                 legalFooterLink: "法律声明与隐私政策 / 本地存储说明",
                 legalModalTitle: "法律声明与隐私政策",
                 legalCloseBtn: "关闭",
+                aboutTitleRest: "关于餐厅",
+                aboutDescRest: "在“五味”（WUWEI），我们将地道中华美食与现代融合料理相结合，向亚洲烹饪传统致敬。餐厅坐落于圣佩德罗·阿尔坎塔拉（San Pedro Alcántara）的瓜达尔米纳三期购物中心（Centro Comercial Guadalmina III），打造出温馨而现代的用餐空间，以新鲜食材与对细节的执着成就非凡体验。",
+                aobutTitleFood: "美食理念",
+                aboutDescFood1: "“五味”（WUWEI）取自中国饮食文化中的五种基本味觉：甜、酸、咸、苦、辣。我们沿用传统烹饪技艺并融入现代创意，在每一道菜品中追寻五味调和的至臻平衡。",
+                aboutDescFood2: "我们相信美食应当包容多元。因此，菜单不仅提供丰富的素食、纯素及清真（Halal）菜品选择，还搭配精选葡萄酒单、鸡尾酒及传统饮品，满足不同宾客的味蕾。"
             }
         };
 
@@ -1859,6 +2032,22 @@
                 ]
             }
         ];
+
+        //Para las etiquetas del carrusel, aprovechando traducciones de MENU_CATEGORIES
+        const DISHES_BY_ID = Object.fromEntries(
+            MENU_CATEGORIES.flatMap(cat => cat.items).map(item => [item.id, item])
+        );
+
+        function updateBannerDishes(lang) {
+            document.querySelectorAll('[data-dish-id]').forEach(el => {
+                const dish = DISHES_BY_ID[el.getAttribute('data-dish-id')];
+                if (dish && dish.name) {
+                    el.textContent = dish.name[lang] || dish.name.es;
+                }
+                // Cambia a 1rem solo en el texto de la etiqueta cuando el idioma es chino
+                el.style.fontSize = (lang === 'zh') ? '1rem' : '';
+            });
+        }
 
         // -----------------------------------------------------------------
         // 4. RENDERIZADO DE CARTA Y PARA LLEVAR
@@ -2733,6 +2922,7 @@
             updateHeaderAppearance();
 
             updateHeaderSubtitle();
+            updateBannerDishes(lang);
             renderAllMenus();
             refreshAllItemLineActions();
             updateCartUI();
@@ -2799,6 +2989,7 @@
                 setLanguage(savedLang);
             } else {
                 renderAllMenus();
+                updateBannerDishes('es');
             }
 
             // 3. Recuperar la vista activa según el hash de la URL (#carta, #takeaway, etc.)
@@ -2971,6 +3162,7 @@
         }
 
         setInterval(rotateHeroSlides, 6000);
+
 
     </script>
 </body>
