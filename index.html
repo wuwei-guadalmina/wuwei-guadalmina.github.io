@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>五味 WUWEI</title>
-    <!-- Favicon SVG con los caracteres 五味 -->
+    <!-- Icono de pagina -->
     <link rel="icon" type="image/jpeg" href="Imagenes/logo.png">
     <link rel="apple-touch-icon" href="Imagenes/logo.png">
     <!-- Vista previa al compartir enlace (WhatsApp, Instagram, Facebook) -->
@@ -109,14 +109,6 @@
         @font-face {
             font-family: 'Plus Jakarta Sans';
             font-style: normal;
-            font-weight: 500;
-            font-display: swap;
-            src: url('fonts/plus-jakarta-sans-v12-latin-500.woff2') format('woff2');
-        }
-
-        @font-face {
-            font-family: 'Plus Jakarta Sans';
-            font-style: normal;
             font-weight: 600;
             font-display: swap;
             src: url('fonts/plus-jakarta-sans-v12-latin-600.woff2') format('woff2');
@@ -156,10 +148,6 @@
             unicode-range: U+1f1e6-1f1ee, U+1f1f1-1f1f5, U+1f1f7-1f1fa;
         }
 
-        /* Ocultar barra de desplazamiento manteniendo funcionalidad */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
         /* Transiciones suaves de vistas */
         .view-section {
             animation: fadeIn 0.28s ease-out forwards;
@@ -187,19 +175,13 @@
             pointer-events: none;
         }
 
-        .text-shadow-strong {
-            text-shadow:
-                0 1px 3px rgba(0, 0, 0, 0.95),
-                0 3px 10px rgba(0, 0, 0, 0.9),
-                0 6px 24px rgba(0, 0, 0, 0.85);
-        }
-
+        /* Movimiento zoom de la  portada */
         @keyframes kenburns {
             0% { transform: scale(1) translate(0, 0); }
-            100% { transform: scale(1.1) translate(-1%, -1%); }
+            100% { transform: scale(1.22) translate(-2.5%, -1.5%); }
         }
         .animate-kenburns {
-            animation: kenburns 16s ease-in-out infinite alternate;
+            animation: kenburns 13s ease-in-out infinite alternate;
             will-change: transform;
         }
 
@@ -240,10 +222,10 @@
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            font-family: 'Noto Serif SC';
+            font-family: 'Noto Serif SC', Georgia, serif;
             color: #ffffff;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: 0.01em;
             white-space: nowrap;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.75);
@@ -282,6 +264,9 @@
             </div>
 
             <div id="lang-switcher-box" class="flex items-center bg-black/35 backdrop-blur-md p-1 rounded-xl border border-white/20 transition-all duration-300" role="group" aria-label="Selector de idioma">
+                <!-- Recuadro rojo que se desliza suavemente -->
+                <span id="lang-active-pill" aria-hidden="true" class="pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-wuwei-red shadow-xs transition-all duration-300 ease-out"></span>
+                
                 <button onclick="setLanguage('es')" data-lang="es" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-wuwei-red text-white shadow-xs">ES</button>
                 <button onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-all">EN</button>
                 <button onclick="setLanguage('fr')" data-lang="fr" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-all">FR</button>
@@ -334,7 +319,7 @@
             </div>
 
             <!-- Apartado de descripción del restaurante (recuadro blanco a ancho completo sin márgenes) -->
-            <div class="w-full bg-white border-y border-stone-200/80 py-9 sm:py-0 px-4">
+            <div class="w-full bg-white border-y border-stone-200/80 py-9 sm:pt-0 sm:pb-9 px-4">
                 <div class="max-w-3xl mx-auto text-center space-y-3">
                     <span class="inline-block w-8 h-0.5 bg-wuwei-red rounded-full"></span>
                     <h2 data-i18n="aboutTitleRest" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">
@@ -432,14 +417,14 @@
             </div>
 
             <!-- Apartado de descripción de la cocina (recuadro blanco a ancho completo sin márgenes) -->
-            <div class="w-full bg-white border-y border-stone-200/80 py-9 sm:py-0 px-4">
+            <div class="w-full bg-white border-y border-stone-200/80 py-9 sm:pt-0 sm:pb-9 px-4">
                 <div class="max-w-3xl mx-auto text-center space-y-3">
                     <span class="inline-block w-8 h-0.5 bg-wuwei-red rounded-full"></span>
                     <h2 data-i18n="aboutTitleFood" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">
                         Nuestra cocina
                     </h2>
                     <p data-i18n="aboutDescFood1" class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        El nombre Wuwei (五味) hace referencia a los cinco sabores fundamentales de la gastronomía china: dulce, ácido, salado, amargo y picante. Nosotros trabajamos cada plato buscando esa armonía utilizando técncas tradicionales con un toque actual.  
+                        El nombre WUWEI (五味) hace referencia a los cinco sabores fundamentales de la gastronomía china: dulce, ácido, salado, amargo y picante. Nosotros trabajamos cada plato buscando esa armonía utilizando técnicas tradicionales con un toque actual.  
                     </p>
                     <p data-i18n="aboutDescFood2" class="text-sm sm:text-base text-stone-600 leading-relaxed">
                         Creemos que la buena mesa debe ser inclusiva. Por ello, nuestra carta ofrece una amplia selección de platos vegetarianos y veganos, así como opciones halal, acompañados de una cuidada carta de vinos, cócteles y bebidas tradicionales.
@@ -451,7 +436,7 @@
                  <!-- 2. Tres Botones Principales: Carta, Para llevar, Reservar -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 bg-wuwei-red text-white shadow-md rounded-none sm:rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/15">
                     <!-- Botón Carta -->
-                    <button onclick="navigateTo('carta')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                    <button onclick="navigateTo('carta')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left hover:bg-wuwei-redDark active:bg-wuwei-redDark transition-colors">
                         <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                         <div class="flex-1">
                             <span data-i18n="btnMenu" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Carta</span>
@@ -461,7 +446,7 @@
                     </button>
 
                     <!-- Botón Para llevar -->
-                    <button onclick="navigateTo('takeaway')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                    <button onclick="navigateTo('takeaway')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left hover:bg-wuwei-redDark active:bg-wuwei-redDark transition-colors">
                         <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                         <div class="flex-1">
                             <span data-i18n="btnTakeaway" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Para llevar</span>
@@ -471,7 +456,7 @@
                     </button>
 
                     <!-- Botón Reservar -->
-                    <button onclick="navigateTo('reservar')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                    <button onclick="navigateTo('reservar')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left hover:bg-wuwei-redDark active:bg-wuwei-redDark transition-colors">
                         <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                         <div class="flex-1">
                             <span data-i18n="btnReserve" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Reservar</span>
@@ -650,6 +635,7 @@
                             pattern="[0-9]*"
                             oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                             required
+                            data-i18n-placeholder="fieldGuestsPlaceholder"
                             placeholder="Ej. 4"
                             class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 font-medium focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors">
                     </div>
@@ -717,7 +703,7 @@
                     <!-- Nombre -->
                     <div>
                         <label for="res-name" data-i18n="fieldName" class="block text-sm font-semibold text-stone-800 mb-1.5">Nombre</label>
-                        <input type="text" id="res-name" required placeholder="Ej. Carlos García" class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors">
+                        <input type="text" id="res-name" required data-i18n-placeholder="fieldNamePlaceholder" placeholder="Ej. Carlos García" class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors">
                     </div>
 
                     <!-- Número de teléfono internacional (Prefijo + solo dígitos) -->
@@ -781,7 +767,7 @@
                     <!-- Notas o peticiones especiales -->
                     <div>
                         <label for="res-notes" data-i18n="fieldNotes" class="block text-sm font-semibold text-stone-800 mb-1.5">Notas (opcional)</label>
-                        <textarea id="res-notes" rows="2" data-i18n-placeholder="fieldNotesPlaceholder" placeholder="Ej. Carrito de bebé, trona, alergias o preferencia de mesa..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors resize-none"></textarea>
+                        <textarea id="res-notes" rows="2" data-i18n-placeholder="fieldNotesPlaceholder" placeholder="Ej. Carrito de bebé, trona, alergias o preferencia de mesa..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors resize-none"></textarea>
                     </div>
 
                     <!-- Botón de confirmación (Reservar) -->
@@ -874,7 +860,7 @@
     </div>
 
     <!-- Modal de aviso: Fuera de horario (Para llevar) -->
-    <div id="closed-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div id="closed-modal" onclick="if(event.target === this) closeTakeawayNotice()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 text-center">
             <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3 text-2xl">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -941,8 +927,8 @@
     <!-- =====================================================================
          MODAL DEL CARRITO DE COMPRA (Confirmar -> WhatsApp en Español)
     ====================================================================== -->
-    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[88vh]">
+    <div id="cart-modal" onclick="if(event.target === this) closeCartModal()" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none transition-opacity duration-300 ease-out">
+        <div id="cart-modal-panel" class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[88vh] translate-y-full sm:translate-y-8 transition-transform duration-300 ease-out">
             <!-- Cabecera Modal -->
             <div class="px-6 py-4 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
                 <div>
@@ -972,8 +958,31 @@
                 </div>
 
                 <button id="btn-confirm-whatsapp" onclick="confirmOrderWhatsApp()" class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2.5">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    <svg class="w-7 h-7 shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
                     <span data-i18n="confirmBtn">Confirmar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación para vaciar carrito -->
+    <div id="clear-cart-modal" onclick="if(event.target === this) closeClearCartModal()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-red-50 text-wuwei-red flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </div>
+            <div>
+                <h4 data-i18n="clearCartModalTitle" class="font-serif font-bold text-lg text-stone-900">¿Vaciar el carrito?</h4>
+                <p data-i18n="clearCartModalMsg" class="text-xs sm:text-sm text-stone-500 mt-1">Se eliminarán todos los platos añadidos a tu pedido actual.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="closeClearCartModal()" data-i18n="cancelBtn" class="py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-sm transition-colors">
+                    Cancelar
+                </button>
+                <button type="button" onclick="confirmClearCart()" data-i18n="confirmClearBtn" class="py-2.5 px-4 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark text-white font-semibold text-sm transition-colors">
+                    Sí, vaciar
                 </button>
             </div>
         </div>
@@ -982,8 +991,8 @@
     <!-- =====================================================================
         MODAL DE AVISO LEGAL, PRIVACIDAD Y ALMACENAMIENTO LOCAL
     ====================================================================== -->
-    <div id="legal-modal" onclick="if(event.target === this) closeLegalModal()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[85vh]">
+    <div id="legal-modal" onclick="if(event.target === this) closeLegalModal()" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none transition-opacity duration-300 ease-out">
+        <div id="legal-modal-panel" class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[85vh] translate-y-full sm:translate-y-8 transition-transform duration-300 ease-out">
             <!-- Cabecera -->
             <div class="px-6 py-4 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
                 <div>
@@ -1030,9 +1039,6 @@
                 subtitleCarta: "Carta",
                 subtitleTakeaway: "Para llevar",
                 subtitleReservar: "Reservar",
-                photoSlot1: "Hueco para foto principal 1",
-                photoSlot2: "Hueco para foto Dim Sum & Especialidades 2",
-                photoSlot3: "Hueco para foto Sala & Ambiente 3",
                 hoursLabel: "Horario",
                 hoursValue: "Martes a Domingo · 13:00 – 23:00",
                 btnMenu: "Carta",
@@ -1060,6 +1066,7 @@
                 reserveTitle: "Reservar Mesa",
                 reserveSubtitle: "Completa los datos para registrar tu reserva directamente en nuestro calendario.",
                 fieldGuests: "Número de personas",
+                fieldGuestsPlaceholder: "Ej. 4",
                 fieldDate: "Fecha (dd/mm/yyyy)",
                 closedMondayInline: "Estamos cerrados este día.",
                 pastDateToast: "No puedes seleccionar una fecha pasada",
@@ -1067,6 +1074,7 @@
                 invalidDateToast: "Introduce una fecha válida en formato dd/mm/yyyy",
                 fieldTime: "Hora (13:00 - 23:00)",
                 fieldName: "Nombre",
+                fieldNamePlaceholder: "Ej. Carlos García",
                 fieldPhone: "Número de teléfono",
                 phoneOther: "Otro",
                 fieldNotes: "Notas (opcional)",
@@ -1082,6 +1090,13 @@
                 indexBtn: "Índice",
                 viewCartBtn: "Ver carrito",
                 cartModalTitle: "Tu Pedido (Para Recoger)",
+                clearCartBtn: "Vaciar carrito",
+                clearCartModalTitle: "¿Vaciar el carrito?",
+                clearCartModalMsg: "Se eliminarán todos los platos añadidos a tu pedido actual.",
+                cancelBtn: "Cancelar",
+                confirmClearBtn: "Sí, vaciar",
+                whatsappSentBanner: "¿Ya enviaste tu pedido por WhatsApp?",
+                whatsappClearNowBtn: "Limpiar carrito",
                 totalLabel: "Total a pagar al recoger:",
                 confirmBtn: "Confirmar",
                 emptyCart: "Tu carrito está vacío. Añade platos de la lista para hacer tu pedido.",
@@ -1094,7 +1109,7 @@
                 aboutTitleRest: "Nuestro restaurante",
                 aboutDescRest: "En WUWEI (五味) rendimos homenaje a la tradición culinaria asiática combinando recetas chinas auténticas con propuestas de cocina fusión contemporánea. Situados en el Centro Comercial Guadalmina III, en San Pedro Alcántara, creamos un espacio acogedor y moderno donde la frescura del producto y el cuidado en cada detalle marcan la diferencia.",
                 aboutTitleFood: "Nuestra comida",
-                aboutDescFood1: "El nombre Wuwei (五味) hace referencia a los cinco sabores fundamentales de la gastronomía china: dulce, ácido, salado, amargo y picante. Nosotros trabajamos cada plato buscando esa armonía utilizando técncas tradicionales con un toque actual.  ",
+                aboutDescFood1: "El nombre WUWEI (五味) hace referencia a los cinco sabores fundamentales de la gastronomía china: dulce, ácido, salado, amargo y picante. Nosotros trabajamos cada plato buscando esa armonía utilizando técnicas tradicionales con un toque actual.  ",
                 aboutDescFood2: "Creemos que la buena mesa debe ser inclusiva. Por ello, nuestra carta ofrece una amplia selección de platos vegetarianos y veganos, así como opciones halal, acompañados de una cuidada carta de vinos, cócteles y bebidas tradicionales."
             },
             en: {
@@ -1102,9 +1117,6 @@
                 subtitleCarta: "Menu",
                 subtitleTakeaway: "Takeaway",
                 subtitleReservar: "Book a Table",
-                photoSlot1: "Main photo placeholder 1",
-                photoSlot2: "Dim Sum & Specialties photo placeholder 2",
-                photoSlot3: "Dining room & ambiance photo placeholder 3",
                 hoursLabel: "Opening Hours",
                 hoursValue: "Tuesday to Sunday · 13:00 – 23:00",
                 btnMenu: "Menu",
@@ -1132,6 +1144,7 @@
                 reserveTitle: "Book a Table",
                 reserveSubtitle: "Fill in your details to register your reservation directly on our calendar.",
                 fieldGuests: "Number of guests",
+                fieldGuestsPlaceholder: "E.g. 4",
                 fieldDate: "Date (dd/mm/yyyy)",
                 closedMondayInline: "We are closed on this day.",
                 pastDateToast: "You cannot select a past date",
@@ -1139,6 +1152,7 @@
                 invalidDateToast: "Please enter a valid date in dd/mm/yyyy format",
                 fieldTime: "Time (13:00 - 23:00)",
                 fieldName: "Name",
+                fieldNamePlaceholder: "E.g. John Smith",
                 fieldPhone: "Phone number",
                 phoneOther: "Other",
                 fieldNotes: "Notes (optional)",
@@ -1154,6 +1168,13 @@
                 indexBtn: "Categories",
                 viewCartBtn: "View cart",
                 cartModalTitle: "Your Order (Pickup)",
+                clearCartBtn: "Empty cart",
+                clearCartModalTitle: "Empty the cart?",
+                clearCartModalMsg: "All dishes added to your current order will be removed.",
+                cancelBtn: "Cancel",
+                confirmClearBtn: "Yes, empty",
+                whatsappSentBanner: "Did you already send your order on WhatsApp?",
+                whatsappClearNowBtn: "Clear cart",
                 totalLabel: "Total payable at pickup:",
                 confirmBtn: "Confirm",
                 emptyCart: "Your cart is empty. Add dishes from the list to place your order.",
@@ -1166,7 +1187,7 @@
                 aboutTitleRest: "Our Restaurant",
                 aboutDescRest: "At WUWEI (五味), we pay tribute to Asian culinary tradition by combining authentic Chinese recipes with contemporary fusion cuisine. Located in the Guadalmina III Shopping Center in San Pedro Alcántara, we have created a warm, modern space where fresh ingredients and attention to every detail make all the difference.",
                 aboutTitleFood: "Our Cuisine",
-                aboutDescFood1: "The name Wuwei (五味) refers to the five fundamental flavors of Chinese gastronomy: sweet, sour, salty, bitter, and spicy. We craft each dish in pursuit of this harmony, using traditional techniques with a modern twist.",
+                aboutDescFood1: "The name WUWEI (五味) refers to the five fundamental flavors of Chinese gastronomy: sweet, sour, salty, bitter, and spicy. We craft each dish in pursuit of this harmony, using traditional techniques with a modern twist.",
                 aboutDescFood2: "We believe great dining should be inclusive. That is why our menu features a wide selection of vegetarian and vegan dishes, as well as halal options, paired with a curated wine list, cocktails, and traditional beverages."
             },
             fr: {
@@ -1174,9 +1195,6 @@
                 subtitleCarta: "Carte",
                 subtitleTakeaway: "À emporter",
                 subtitleReservar: "Réserver",
-                photoSlot1: "Emplacement photo principale 1",
-                photoSlot2: "Emplacement photo Dim Sum & Spécialités 2",
-                photoSlot3: "Emplacement photo Salle & Ambiance 3",
                 hoursLabel: "Horaires",
                 hoursValue: "Mardi au Dimanche · 13:00 – 23:00",
                 btnMenu: "Carte",
@@ -1204,6 +1222,7 @@
                 reserveTitle: "Réserver une Table",
                 reserveSubtitle: "Complétez vos informations pour enregistrer votre réservation dans notre calendrier.",
                 fieldGuests: "Nombre de personnes",
+                fieldGuestsPlaceholder: "Ex. 4",
                 fieldDate: "Date (dd/mm/yyyy)",
                 closedMondayInline: "Nous sommes fermés ce jour-là.",
                 pastDateToast: "Vous ne pouvez pas choisir une date passée",
@@ -1211,6 +1230,7 @@
                 invalidDateToast: "Veuillez saisir une date valide au format dd/mm/yyyy",
                 fieldTime: "Heure (13:00 - 23:00)",
                 fieldName: "Nom",
+                fieldNamePlaceholder: "Ex. Jean Dupont",
                 fieldPhone: "Numéro de téléphone",
                 phoneOther: "Autre",
                 fieldNotes: "Notes (facultatif)",
@@ -1226,6 +1246,13 @@
                 indexBtn: "Index",
                 viewCartBtn: "Voir panier",
                 cartModalTitle: "Votre Commande (À emporter)",
+                clearCartBtn: "Vider le panier",
+                clearCartModalTitle: "Vider le panier ?",
+                clearCartModalMsg: "Tous les plats ajoutés à votre commande actuelle seront supprimés.",
+                cancelBtn: "Annuler",
+                confirmClearBtn: "Oui, vider",
+                whatsappSentBanner: "Avez-vous déjà envoyé votre commande sur WhatsApp ?",
+                whatsappClearNowBtn: "Vider le panier",
                 totalLabel: "Total à régler au retrait :",
                 confirmBtn: "Confirmer",
                 emptyCart: "Votre panier est vide. Ajoutez des plats pour commander.",
@@ -1238,7 +1265,7 @@
                 aboutTitleRest: "Notre restaurant",
                 aboutDescRest: "Chez WUWEI (五味), nous rendons hommage à la tradition culinaire asiatique en associant d'authentiques recettes chinoises à des créations de cuisine fusion contemporaine. Situés dans le centre commercial Guadalmina III, à San Pedro Alcántara, nous avons conçu un espace chaleureux et moderne où la fraîcheur des produits et le souci du détail font toute la différence.",
                 aboutTitleFood: "Notre cuisine",
-                aboutDescFood1: "Le nom Wuwei (五味) fait référence aux cinq saveurs fondamentales de la gastronomie chinoise : le sucré, l'acide, le salé, l'amer et le piquant. Nous élaborons chaque plat en recherchant cette harmonie, à travers des techniques traditionnelles revisitées avec une touche contemporaine.",
+                aboutDescFood1: "Le nom WUWEI (五味) fait référence aux cinq saveurs fondamentales de la gastronomie chinoise : le sucré, l'acide, le salé, l'amer et le piquant. Nous élaborons chaque plat en recherchant cette harmonie, à travers des techniques traditionnelles revisitées avec une touche contemporaine.",
                 aboutDescFood2: "Nous sommes convaincus que la bonne table doit être ouverte à tous. C'est pourquoi notre carte propose un large choix de plats végétariens et véganes, ainsi que des options halal, accompagnés d'une sélection soignée de vins, de cocktails et de boissons traditionnelles."
             },
             zh: {
@@ -1246,9 +1273,6 @@
                 subtitleCarta: "菜单",
                 subtitleTakeaway: "外带自取",
                 subtitleReservar: "预订座位",
-                photoSlot1: "主视觉图片预留位 1",
-                photoSlot2: "手工点心与招牌菜图片预留位 2",
-                photoSlot3: "餐厅环境图片预留位 3",
                 hoursLabel: "营业时间",
                 hoursValue: "周二至周日 · 13:00 – 23:00",
                 btnMenu: "菜单",
@@ -1276,6 +1300,7 @@
                 reserveTitle: "预订餐桌",
                 reserveSubtitle: "填写以下信息，系统将自动把您的预订同步至餐厅日历。",
                 fieldGuests: "用餐人数",
+                fieldGuestsPlaceholder: "例如：4",
                 fieldDate: "日期 (dd/mm/yyyy)",
                 closedMondayInline: "本店该日休息。",
                 pastDateToast: "不能选择过去的日期",
@@ -1283,6 +1308,7 @@
                 invalidDateToast: "请输入有效的 dd/mm/yyyy 格式日期",
                 fieldTime: "营业时间 (13:00 - 23:00)",
                 fieldName: "姓名",
+                fieldNamePlaceholder: "例如：陈明",
                 fieldPhone: "联系电话",
                 phoneOther: "其他",
                 fieldNotes: "备注（选填）",
@@ -1298,6 +1324,13 @@
                 indexBtn: "目录",
                 viewCartBtn: "购物车",
                 cartModalTitle: "您的订单（到店自取）",
+                clearCartBtn: "清空购物车",
+                clearCartModalTitle: "确定清空购物车？",
+                clearCartModalMsg: "当前订单中已添加的所有菜品将被移除。",
+                cancelBtn: "取消",
+                confirmClearBtn: "确认清空",
+                whatsappSentBanner: "您是否已在 WhatsApp 发送订单？",
+                whatsappClearNowBtn: "清空购物车",
                 totalLabel: "自取应付总额：",
                 confirmBtn: "确认下单",
                 emptyCart: "购物车为空，请从菜单中选择菜品。",
@@ -1447,6 +1480,7 @@
                 items: [
                     {
                         id: "sopa-miso",
+                        img: "Imagenes/Platos/sopa miso.png",
                         nameEs: "Sopa miso",
                         name: { es: "Sopa miso", en: "Miso soup", fr: "Soupe miso", zh: "味噌汤" },
                         desc: { es: "Caldo japonés con miso, tofu y algas", en: "Japanese broth with miso, tofu, and seaweed", fr: "Bouillon japonais au miso, tofu et algues", zh: "日式味噌汤配豆腐和海藻" },
@@ -1455,6 +1489,7 @@
                     },
                     {
                         id: "sopa-wenzhou",
+                        img: "Imagenes/Platos/sopa langostinos.png",
                         nameEs: "Sopa de langostinos estilo Wenzhou",
                         name: { es: "Sopa de langostinos estilo Wenzhou", en: "Wenzhou shrimp soup", fr: "Soupe de crevettes style Wenzhou", zh: "温州敲虾汤" },
                         desc: { es: "Caldo suave de jengibre con gambas y cebollino", en: "Light ginger broth with shrimp and chives", fr: "Bouillon doux au gingembre avec crevettes et ciboulette", zh: "清香姜丝汤配虾仁与香葱" },
@@ -1532,6 +1567,7 @@
                     },
                     {
                         id: "brochetas-ternera",
+                        img: "Imagenes/Platos/brochetas.png",
                         nameEs: "Brochetas de ternera (2 ud.)",
                         name: { es: "Brochetas de ternera (2 ud.)", en: "Beef skewers (2 pcs)", fr: "Brochettes de bœuf (2 pcs)", zh: "牛肉串 (2串)" },
                         desc: { es: "Brochetas de entrecot de ternera con especias", en: "Beef ribeye skewers with spices", fr: "Brochettes d'entrecôte de bœuf aux épices", zh: "秘制香料烤牛肋眼肉串" },
@@ -1540,6 +1576,7 @@
                     },
                     {
                         id: "brochetas-cordero",
+                        img: "Imagenes/Platos/brochetas.png",
                         nameEs: "Brochetas de cordero (2 ud.)",
                         name: { es: "Brochetas de cordero (2 ud.)", en: "Lamb skewers (2 pcs)", fr: "Brochettes d'agneau (2 pcs)", zh: "羊肉串 (2串)" },
                         desc: { es: "Brochetas de cordero con especias", en: "Lamb skewers with spices", fr: "Brochettes d'agneau aux épices", zh: "传统香料烤羊肉串" },
@@ -1741,6 +1778,7 @@
                     },
                     {
                         id: "pollo-taiwanes",
+                        img: "Imagenes/Platos/pollo tres tazas.png",
                         nameEs: "Pollo taiwanés tres tazas",
                         name: { es: "Pollo taiwanés tres tazas", en: "Taiwanese three cup chicken", fr: "Poulet taïwanais trois tasses", zh: "台湾三杯鸡" },
                         desc: { es: "Pollo cocido en salsa de soja, vino de arroz y aceite de sésamo", en: "Chicken simmered in soy sauce, rice wine and sesame oil", fr: "Poulet mijoté à la sauce soja, vin de riz et huile de sésame", zh: "酱油、米酒与麻油焖煮经典台式三杯鸡" },
@@ -1749,6 +1787,7 @@
                     },
                     {
                         id: "curry-rojo",
+                        img: "Imagenes/Platos/curry rojo.png",
                         nameEs: "Curry rojo",
                         name: { es: "Curry rojo", en: "Red curry", fr: "Curry rouge", zh: "泰式红咖喱" },
                         desc: { es: "Curry picante con pollo, langostinos o solomillo de ternera y verduras", en: "Spicy curry with chicken, prawns or beef sirloin and vegetables", fr: "Curry épicé au poulet, crevettes ou filet de bœuf et légumes", zh: "香辣泰式红咖喱配时蔬（可选鸡肉/大虾/牛柳）" },
@@ -1764,7 +1803,7 @@
                         img: "Imagenes/Platos/masanma curry.png",
                         nameEs: "Massaman curry",
                         name: { es: "Massaman curry", en: "Massaman curry", fr: "Curry Massaman", zh: "泰式玛莎曼咖喱" },
-                        desc: { es: "Curry picante con proteína a elegir, cacahuetes y patatas en dados", en: "Spicy curry with choice of protein, peanuts and diced potatoes", fr: "Curry épicé au choix, cacahuètes et pommes de terre en dés", zh: "浓郁玛莎曼咖喱配花生与土豆丁" },
+                        desc: { es: "Curry picante con pollo, langostinos o solomillo de ternera, cacahuetes y patatas en dados", en: "Spicy curry with chicken, prawns or beef sirloin, peanuts and diced potatoes", fr: "Curry épicé au au poulet, crevettes ou filet de bœuf, cacahuètes et pommes de terre en dés", zh: "浓郁玛莎曼咖喱配花生与土豆丁（可选鸡肉/大虾/牛柳）" },
                         allergens: [3, 4, 7, 15],
                         variants: [
                             { label: { es: "Pollo (Ración entera)", en: "Chicken (Full)", fr: "Poulet (Entière)", zh: "鸡肉 (整份)" }, labelEs: "Pollo - Entera", price: 22.00 },
@@ -1813,6 +1852,7 @@
                     },
                     {
                         id: "cordero-baja-temp",
+                        img: "Imagenes/Platos/cordero baja temperatura.png",
                         nameEs: "Cordero a baja temperatura",
                         name: { es: "Cordero a baja temperatura", en: "Low-temperature lamb", fr: "Agneau basse température", zh: "低温慢煮羊肉粉丝煲" },
                         desc: { es: "Caldo de cordero con cebolla y fideos cristal", en: "Lamb broth with onions and glass noodles", fr: "Bouillon d'agneau aux oignons et vermicelles cristal", zh: "醇厚羊肉汤配洋葱与水晶粉丝" },
@@ -1854,6 +1894,7 @@
                     },
                     {
                         id: "langostinos-verduras",
+                        img: "Imagenes/Platos/langostinos verdura.png",
                         nameEs: "Langostinos con verduras",
                         name: { es: "Langostinos con verduras", en: "Prawns & vegetables", fr: "Crevettes aux légumes", zh: "时蔬炒大虾" },
                         desc: { es: "Langostinos salteados con verduras", en: "Stir-fried shrimp with vegetables", fr: "Crevettes sautées aux légumes", zh: "大虾配新鲜时令蔬菜清炒" },
@@ -1897,6 +1938,7 @@
                 items: [
                     {
                         id: "brocoli-ajillo",
+                        img: "Imagenes/Platos/brocoli.png",
                         nameEs: "Brócoli con ajillo",
                         name: { es: "Brócoli con ajillo", en: "Broccoli with garlic", fr: "Brocoli à l'ail", zh: "蒜蓉西兰花" },
                         desc: { es: "Brócoli salteado con ajo", en: "Broccoli stir-fried with garlic", fr: "Brocoli sauté à l'ail", zh: "鲜嫩西兰花蒜蓉清炒" },
@@ -2137,7 +2179,7 @@
                                             `).join('')}
                                         </div>
                                     `}
-                                    <p class="text-xs text-stone-500 mt-1.5 leading-snug">${item.desc[currentLang] || item.desc.es}</p>
+                                    <p class="text-xs text-stone-500 mt-2 pt-2 border-t border-stone-300/70 leading-snug">${item.desc[currentLang] || item.desc.es}</p>
                                     ${renderAllergenIcons(item.allergens)}
                                 </div>
                             </div>
@@ -2177,10 +2219,10 @@
                                         </span>
                                     </div>
 
-                                    <p class="text-xs text-stone-500 mt-1 leading-snug">
+                                    <p class="text-xs text-stone-500 mt-1.5 pt-1.5 border-t border-stone-300/70 leading-snug">
                                         ${item.desc[currentLang] || item.desc.es}
                                     </p>
-                                    
+                                                                        
                                     ${item.variants.length > 1 ? `
                                         <div class="mt-2">
                                             <select id="variant-select-${item.id}" onchange="handleVariantChange('${item.id}')" class="text-xs font-medium bg-stone-100 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-800 focus:outline-none focus:border-wuwei-red w-full">
@@ -2308,9 +2350,6 @@
                             itemId: item.id,
                             variantIdx: variantIdx,
                             nameEs: variant.labelEs ? `${item.nameEs} (${variant.labelEs})` : item.nameEs,
-                            nameDisplay: variant.labelEs
-                                ? `${item.name[currentLang] || item.name.es} (${variant.label[currentLang] || variant.label.es})`
-                                : (item.name[currentLang] || item.name.es),
                             unitPrice: variant.price,
                             qty: qty
                         });
@@ -2340,9 +2379,6 @@
                     itemId: item.id,
                     variantIdx: variantIdx,
                     nameEs: variant.labelEs ? `${item.nameEs} (${variant.labelEs})` : item.nameEs,
-                    nameDisplay: variant.labelEs
-                        ? `${item.name[currentLang] || item.name.es} (${variant.label[currentLang] || variant.label.es})`
-                        : (item.name[currentLang] || item.name.es),
                     unitPrice: variant.price,
                     qty: 1
                 });
@@ -2389,13 +2425,18 @@
             }
         }
 
-        function openCartModal() {
-            renderCartModalItems();
-            document.getElementById('cart-modal').classList.remove('hidden');
-        }
+        let pendingWhatsappClear = false;
 
-        function closeCartModal() {
-            document.getElementById('cart-modal').classList.add('hidden');
+        function confirmClearCart() {
+            cart = [];
+            pendingWhatsappClear = false;
+            const notesInput = document.getElementById('cart-notes');
+            if (notesInput) notesInput.value = '';
+            saveCartToStorage();
+            updateCartUI();
+            refreshAllItemLineActions();
+            renderCartModalItems();
+            closeClearCartModal();
         }
 
         function renderCartModalItems() {
@@ -2406,7 +2447,29 @@
                 return;
             }
 
-            listEl.innerHTML = cart.map(entry => {
+            // Banner opcional si el usuario acaba de abrir WhatsApp pero aún no confirmó limpieza
+            const whatsappBannerHtml = pendingWhatsappClear ? `
+                <div class="mb-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2 text-xs">
+                    <span class="text-emerald-900 font-medium">${I18N[currentLang].whatsappSentBanner}</span>
+                    <button type="button" onclick="confirmClearCart()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold shrink-0 transition-colors">
+                        ${I18N[currentLang].whatsappClearNowBtn}
+                    </button>
+                </div>
+            ` : '';
+
+            // Botón rojo con letra blanca en el tope de la lista de platos
+            const topClearBarHtml = `
+                <div class="pb-3 flex justify-end">
+                    <button type="button" onclick="openClearCartModal()" class="w-full py-3.5 px-6 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2.5">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                        <span>${I18N[currentLang].clearCartBtn}</span>
+                    </button>
+                </div>
+            `;
+
+            const itemsHtml = cart.map(entry => {
                 const item = findMenuItem(entry.itemId);
                 const variant = item.variants[entry.variantIdx];
                 const localizedName = variant.labelEs
@@ -2433,6 +2496,8 @@
                     </div>
                 `;
             }).join('');
+
+            listEl.innerHTML = whatsappBannerHtml + topClearBarHtml + itemsHtml;
         }
 
         function confirmOrderWhatsApp() {
@@ -2453,12 +2518,16 @@
             ];
             
             if (notesVal) {
-              messageParts.push(`* Notas: ${notesVal}`);
+                messageParts.push(`* Notas: ${notesVal}`);
             }
 
             const phone = "34690284370";
             const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(messageParts.join("\n"))}`;
             window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+            // Marca que se abrió WhatsApp y muestra el banner dentro del carrito sin borrar los platos aún
+            pendingWhatsappClear = true;
+            renderCartModalItems();
         }
 
         // -----------------------------------------------------------------
@@ -2734,18 +2803,13 @@
                     body: JSON.stringify(payload)
                 });
 
-                const [hh, mm] = hora.split(':').map(Number);
-                const endTotalMin = hh * 60 + mm + 30;
-                const endHh = String(Math.floor(endTotalMin / 60) % 24).padStart(2, '0');
-                const endMm = String(endTotalMin % 60).padStart(2, '0');
-
                 const feedbackBox = document.getElementById('reservation-feedback');
                 const feedbackDetails = document.getElementById('reservation-feedback-details');
                 feedbackDetails.innerHTML = `
                     <span class="inline-flex items-center gap-1.5">
                         <svg class="w-5 h-5 shrink-0 text-emerald-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span>${fechaDisplay} ${hora}</span>
-                    </span><br>            
+                    </span>            
                 `;
                 feedbackBox.classList.remove('hidden');
                 document.getElementById('reservation-form').reset();
@@ -2771,12 +2835,6 @@
 
             const totalMinutes = spainTime.getHours() * 60 + spainTime.getMinutes();
             return totalMinutes >= (13 * 60) && totalMinutes < (23 * 60);
-        }
-
-        function closeTakeawayNotice() {
-            const modal = document.getElementById('closed-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
         }
         
         function navigateTo(view, saveHistory = true) {
@@ -2840,11 +2898,7 @@
 
             // 6. Mostrar aviso si entra a "Para llevar" fuera de horario
             if (resolvedView === 'takeaway' && !isRestaurantOpen()) {
-                const modal = document.getElementById('closed-modal');
-                if (modal) {
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
-                }
+                openTakeawayNotice();
             }
 
             // 7. Guardar en el historial para que el botón "Atrás" del móvil funcione
@@ -2855,25 +2909,196 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
             updateHeaderAppearance();
         }
-        
-        // 2. Detectar cuando el usuario pulsa el botón "Atrás" o "Adelante" del móvil/navegador
-        window.addEventListener('popstate', (event) => {
-            // 1. Si venimos de pulsar la cruz (X), ignorar este popstate para no recargar la vista ni mover el scroll
-            if (closingMenuFromButton) {
-                closingMenuFromButton = false;
+
+        window.addEventListener('popstate', () => {
+            // 1. Si el cierre vino de pulsar la "X" o "Cancelar" en pantalla, ignorar este popstate
+            if (closingOverlayFromButton) {
+                closingOverlayFromButton = false;
                 return;
             }
 
-            // 2. Si el usuario pulsó el botón físico "Atrás" del móvil con el menú abierto, cerrarlo sin mover el scroll
+            // 2. Cerrar primero cualquier pop-up o menú abierto sin cambiar de vista
+            if (!document.getElementById('clear-cart-modal')?.classList.contains('hidden')) {
+                closeClearCartModal(true);
+                return;
+            }
+            if (isBottomSheetOpen('cart-modal')) {
+                closeCartModal(true);
+                return;
+            }
+            if (isBottomSheetOpen('legal-modal')) {
+                closeLegalModal(true);
+                return;
+            }
+            if (!document.getElementById('closed-modal')?.classList.contains('hidden')) {
+                closeTakeawayNotice(true);
+                return;
+            }
             if (isNavMenuOpen()) {
                 closeNavMenu(true);
                 return;
             }
 
-            // 3. Navegación normal entre vistas
+            // 3. Si no había pop-ups abiertos, navegar entre vistas normalmente
             const viewFromHash = window.location.hash.replace('#', '') || 'home';
             navigateTo(viewFromHash, false);
         });
+                
+        // -----------------------------------------------------------------
+        // GESTIÓN CENTRALIZADA DE POP-UPS CON BOTÓN "ATRÁS" DEL NAVEGADOR
+        // -----------------------------------------------------------------
+        let closingOverlayFromButton = false;
+
+        function pushOverlayHistory(overlayName) {
+            if (history.state?.overlay !== overlayName) {
+                history.pushState(
+                    { view: currentView, overlay: overlayName },
+                    '',
+                    window.location.hash || `#${currentView}`
+                );
+            }
+        }
+
+        function popOverlayHistory(overlayName, fromPopstate = false) {
+            if (!fromPopstate && history.state?.overlay === overlayName) {
+                closingOverlayFromButton = true;
+                history.back();
+            }
+        }
+
+        // Helper reutilizable para ambos modales deslizables desde abajo
+        function isBottomSheetOpen(modalId) {
+            const modal = document.getElementById(modalId);
+            return modal && !modal.classList.contains('pointer-events-none');
+        }
+
+        function showBottomSheet(modalId, panelId, overlayName) {
+            const modal = document.getElementById(modalId);
+            const panel = document.getElementById(panelId);
+            if (!modal || isBottomSheetOpen(modalId)) return;
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            if (panel) panel.classList.remove('translate-y-full', 'sm:translate-y-8');
+            document.body.classList.add('overflow-hidden');
+            pushOverlayHistory(overlayName);
+        }
+
+        function hideBottomSheet(modalId, panelId, overlayName, fromPopstate = false) {
+            const modal = document.getElementById(modalId);
+            const panel = document.getElementById(panelId);
+            if (!modal || !isBottomSheetOpen(modalId)) return;
+
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            if (panel) panel.classList.add('translate-y-full', 'sm:translate-y-8');
+            document.body.classList.remove('overflow-hidden');
+            popOverlayHistory(overlayName, fromPopstate);
+        }
+
+        // 1. Pop-up del Carrito (#cart-modal)
+        function openCartModal() {
+            renderCartModalItems();
+            showBottomSheet('cart-modal', 'cart-modal-panel', 'cart');
+        }
+
+        function closeCartModal(fromPopstate = false) {
+            hideBottomSheet('cart-modal', 'cart-modal-panel', 'cart', fromPopstate);
+        }
+
+        // 2. Pop-up de Confirmación de Vaciar Carrito (#clear-cart-modal)
+        function openClearCartModal() {
+            const modal = document.getElementById('clear-cart-modal');
+            if (modal && modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                pushOverlayHistory('clear-cart');
+            }
+        }
+
+        function closeClearCartModal(fromPopstate = false) {
+            const modal = document.getElementById('clear-cart-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            popOverlayHistory('clear-cart', fromPopstate);
+        }
+
+        // 3. Pop-up de Aviso Legal (#legal-modal)
+        function openLegalModal() {
+            const contentEl = document.getElementById('legal-modal-content');
+            if (contentEl) {
+                contentEl.innerHTML = LEGAL_TEXTS[currentLang] || LEGAL_TEXTS.es;
+            }
+            showBottomSheet('legal-modal', 'legal-modal-panel', 'legal');
+        }
+
+        function closeLegalModal(fromPopstate = false) {
+            hideBottomSheet('legal-modal', 'legal-modal-panel', 'legal', fromPopstate);
+        }
+
+        // 4. Pop-up de Cerrado en Para Llevar (#closed-modal)
+        function openTakeawayNotice() {
+            const modal = document.getElementById('closed-modal');
+            if (modal && modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                pushOverlayHistory('closed');
+            }
+        }
+
+        function closeTakeawayNotice(fromPopstate = false) {
+            const modal = document.getElementById('closed-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            popOverlayHistory('closed', fromPopstate);
+        }
+
+        // 5. Menú Hamburguesa (#fullscreen-nav-menu)
+        function isNavMenuOpen() {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            return menu && !menu.classList.contains('pointer-events-none');
+        }
+
+        function openNavMenu() {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            const content = document.getElementById('fullscreen-nav-content');
+            if (!menu || isNavMenuOpen()) return;
+
+            menu.classList.remove('opacity-0', 'pointer-events-none');
+            if (content) content.classList.remove('translate-y-4');
+            document.body.classList.add('overflow-hidden');
+            pushOverlayHistory('nav-menu');
+        }
+
+        function closeNavMenu(fromPopstate = false) {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            const content = document.getElementById('fullscreen-nav-content');
+            if (!menu || !isNavMenuOpen()) return;
+
+            menu.classList.add('opacity-0', 'pointer-events-none');
+            if (content) content.classList.add('translate-y-4');
+            document.body.classList.remove('overflow-hidden');
+            popOverlayHistory('nav-menu', fromPopstate);
+        }
+
+        function navigateFromMenu(view) {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            const content = document.getElementById('fullscreen-nav-content');
+            if (menu) {
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                if (content) content.classList.add('translate-y-4');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            if (history.state?.overlay === 'nav-menu') {
+                history.replaceState({ view: view }, '', `#${view}`);
+                navigateTo(view, false);
+            } else {
+                navigateTo(view, true);
+            }
+        }
+
+
 
         function updateHeaderSubtitle() {
             const sub = document.getElementById('header-view-subtitle');
@@ -2907,11 +3132,13 @@
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 if (btn.dataset.lang === lang) {
-                    btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-wuwei-red text-white shadow-xs';
+                    btn.className = 'lang-btn relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-bold text-white transition-colors duration-200';
                 } else {
-                    btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-all';
+                    btn.className = 'lang-btn relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-colors duration-200';
                 }
             });
+
+            updateLangPill();
 
             const dict = I18N[lang];
             document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2921,8 +3148,14 @@
                 }
             });
 
-            updateHeaderAppearance();
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) {
+                    el.placeholder = dict[key];
+                }
+            });
 
+            updateHeaderAppearance();
             updateHeaderSubtitle();
             updateBannerDishes(lang);
             renderAllMenus();
@@ -2946,23 +3179,25 @@
                 header.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent border-b border-transparent';
                 brandTitle.className = 'font-serif font-bold text-lg tracking-wide text-white block leading-none transition-colors duration-300';
                 brandSub.className = 'text-[11px] font-medium text-white/85 uppercase tracking-wider block mt-0.5 transition-colors duration-300';
-                langBox.className = 'flex items-center bg-black/35 backdrop-blur-md p-1 rounded-xl border border-white/20 transition-all duration-300';
+                langBox.className = 'relative flex items-center bg-black/35 backdrop-blur-md p-1 rounded-xl border border-white/20 transition-all duration-300';
             } else {
                 header.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs';
                 brandTitle.className = 'font-serif font-bold text-lg tracking-wide text-stone-900 block leading-none transition-colors duration-300';
                 brandSub.className = 'text-[11px] font-medium text-stone-500 uppercase tracking-wider block mt-0.5 transition-colors duration-300';
-                langBox.className = 'flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 transition-all duration-300';
+                langBox.className = 'relative flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 transition-all duration-300';
             }
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 if (btn.dataset.lang === currentLang) {
-                    btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-wuwei-red text-white shadow-xs';
+                    btn.className = 'lang-btn relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-bold text-white transition-colors duration-200';
                 } else {
                     btn.className = isTransparent
-                        ? 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-all'
-                        : 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-all';
+                        ? 'lang-btn relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-colors duration-200'
+                        : 'lang-btn relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-colors duration-200';
                 }
             });
+
+            updateLangPill();
         }
 
         window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
@@ -2980,10 +3215,11 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            // 1. Inicializar fechas de reserva y estado del carrito
+            // 1. Inicializar fechas de reserva, estado del carrito y la pastilla de idioma
             initReservationDefaults();
             loadCartFromStorage();
             updateCartUI();
+            updateLangPill();
 
             // 2. Recuperar el idioma guardado (o usar 'es' por defecto) y renderizar la carta una sola vez
             const savedLang = localStorage.getItem('wuwei_lang');
@@ -2999,6 +3235,8 @@
             history.replaceState({ view: initialView }, '', `#${initialView}`);
             navigateTo(initialView, false);
         });
+
+        window.addEventListener('resize', updateLangPill, { passive: true });
 
         // Animación para que el boton del carrito rebote
         let cartBounceTimer = null;
@@ -3083,69 +3321,6 @@
                 </div>
             `
         };
-
-        function openLegalModal() {
-            const contentEl = document.getElementById('legal-modal-content');
-            if (contentEl) {
-                contentEl.innerHTML = LEGAL_TEXTS[currentLang] || LEGAL_TEXTS.es;
-            }
-            document.getElementById('legal-modal').classList.remove('hidden');
-        }
-
-        function closeLegalModal() {
-            document.getElementById('legal-modal').classList.add('hidden');
-        }
-
-        function isNavMenuOpen() {
-            const menu = document.getElementById('fullscreen-nav-menu');
-            return menu && !menu.classList.contains('pointer-events-none');
-        }
-
-        function openNavMenu() {
-            const menu = document.getElementById('fullscreen-nav-menu');
-            const content = document.getElementById('fullscreen-nav-content');
-            if (!menu || isNavMenuOpen()) return;
-
-            menu.classList.remove('opacity-0', 'pointer-events-none');
-            if (content) content.classList.remove('translate-y-4');
-            document.body.classList.add('overflow-hidden');
-
-            history.pushState({ view: currentView, menuOpen: true }, '', window.location.hash || `#${currentView}`);
-        }
-
-        let closingMenuFromButton = false;
-
-        function closeNavMenu(fromPopstate = false) {
-            const menu = document.getElementById('fullscreen-nav-menu');
-            const content = document.getElementById('fullscreen-nav-content');
-            if (!menu || !isNavMenuOpen()) return;
-
-            menu.classList.add('opacity-0', 'pointer-events-none');
-            if (content) content.classList.add('translate-y-4');
-            document.body.classList.remove('overflow-hidden');
-
-            if (!fromPopstate && history.state?.menuOpen) {
-                closingMenuFromButton = true;
-                history.back();
-            }
-        }
-
-        function navigateFromMenu(view) {
-            const menu = document.getElementById('fullscreen-nav-menu');
-            const content = document.getElementById('fullscreen-nav-content');
-            if (menu) {
-                menu.classList.add('opacity-0', 'pointer-events-none');
-                if (content) content.classList.add('translate-y-4');
-                document.body.classList.remove('overflow-hidden');
-            }
-
-            if (history.state?.menuOpen) {
-                history.replaceState({ view: view }, '', `#${view}`);
-                navigateTo(view, false);
-            } else {
-                navigateTo(view, true);
-            }
-        }
     
         let activeSlide = 0;
 
@@ -3163,8 +3338,40 @@
             slides[activeSlide].classList.add('opacity-100');
         }
 
+        // Listener globar para mayor accesibilidad
         setInterval(rotateHeroSlides, 6000);
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCartModal();
+                closeLegalModal();
+                closeNavMenu();
+                closeTakeawayNotice();
+                closeClearCartModal();
+                document.getElementById('category-dropdown-list')?.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const categoryMenu = document.getElementById('floating-category-menu');
+            const dropdown = document.getElementById('category-dropdown-list');
+            
+            // Si el desplegable está abierto y el clic no fue dentro del menú ni de su botón
+            if (categoryMenu && dropdown && !dropdown.classList.contains('hidden')) {
+                if (!categoryMenu.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            }
+        });
+
+        function updateLangPill() {
+            const pill = document.getElementById('lang-active-pill');
+            const activeBtn = document.querySelector(`.lang-btn[data-lang="${currentLang}"]`);
+            if (!pill || !activeBtn) return;
+
+            pill.style.width = `${activeBtn.offsetWidth}px`;
+            pill.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`; // 4px = p-1 del contenedor
+        }
 
     </script>
 </body>
