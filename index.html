@@ -239,6 +239,49 @@
             box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 1px 4px rgba(0, 0, 0, 0.8);
             flex-shrink: 0;
         }
+
+        .pan-fortune-trigger {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .pan-fortune-trigger:hover {
+            transform: translate(-50%, -50%) scale(1.12);
+            filter: drop-shadow(0 6px 14px rgba(197, 155, 39, 0.65));
+        }
+
+        /* Pequeño temblor justo al partirse */
+        @keyframes cookieCrackShake {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.06) rotate(-5deg); }
+            50% { transform: scale(1.06) rotate(5deg); }
+            75% { transform: scale(1.03) rotate(-2deg); }
+        }
+        .animate-cookie-crack {
+            animation: cookieCrackShake 0.32s ease-in-out;
+        }
+        @keyframes crumbFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(var(--rot));
+            }
+        }
+        .fortune-crumb {
+            position: absolute;
+            left: 50%;
+            border-radius: 35% 65% 55% 45%;
+            background: linear-gradient(135deg, #E6B85C, #B87D28);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: crumbFly 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
     </style>
 </head>
 <body class="bg-wuwei-paper text-wuwei-ink font-sans antialiased selection:bg-wuwei-red selection:text-white min-h-screen flex flex-col">
@@ -338,6 +381,15 @@
                         src="Imagenes/panoramica.jpg" 
                         alt="Carta Wuwei" 
                         class="h-full w-auto max-w-none block">
+
+                    <!-- 0. Galleta de la suerte style="left: 75%; top: 22%; height: 22%;">-->
+                    <button type="button"
+                        onclick="openFortuneCookie()"
+                        aria-label="Galleta de la suerte"
+                        class="pan-fortune-trigger"
+                        style="left: 16%; top: 20%; height: 30%;">
+                        <img src="Imagenes/Platos/galleta.png" alt="" class="h-full w-auto block select-none">
+                    </button>
 
                     <!-- 1. Sopa wonton (arriba izquierda) -->
                     <div class="pan-dish-label pointer-events-none" style="left: 9.5%; top: 85%;">
@@ -1021,6 +1073,58 @@
     <!-- Notificación Toast flotante -->
     <div id="toast-notification" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-stone-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg">
         Añadido al carrito
+    </div>
+
+    <!-- =====================================================================
+        EASTER EGG: GALLETA DE LA SUERTE INTERACTIVA
+    ====================================================================== -->
+    <div id="fortune-modal" onclick="handleFortuneScreenClick(event)"
+        class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 ease-out select-none overflow-hidden">
+
+        <div class="relative flex flex-col items-center justify-center max-w-md w-full">
+            
+            <!-- Escenario de la galleta + resplandor + papel emergente -->
+            <div id="fortune-cookie-stage" class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center scale-50 transition-transform duration-500 ease-out cursor-pointer">
+                
+                <!-- Resplandor dorado detrás de la fractura -->
+                <div id="fortune-glow" class="absolute inset-4 rounded-full bg-wuwei-gold/40 blur-2xl scale-0 opacity-0 transition-all duration-700 pointer-events-none"></div>
+
+                <!-- Contenedor de migas dinámicas -->
+                <div id="fortune-crumbs" class="absolute inset-0 pointer-events-none z-30"></div>
+
+                <!-- PASO 1: Galleta entera grande -->
+                <img id="fortune-whole" src="Imagenes/Platos/galleta2.png" alt="Galleta de la suerte"
+                    class="absolute inset-0 w-full h-full object-contain drop-shadow-2xl z-20">
+
+                <!-- PASO 2 y 3: Capa superior (con grieta) -->
+                <img id="fortune-layer-up" src="Imagenes/Platos/galleta layer up.png" alt=""
+                    class="hidden absolute inset-0 w-full h-full object-contain drop-shadow-2xl z-20 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style="transform-origin: 50% 50%;">
+
+                <!-- PASO 2 y 3: Capa inferior (con grieta) -->
+                <img id="fortune-layer-down" src="Imagenes/Platos/galleta layer down.png" alt=""
+                    class="hidden absolute inset-0 w-full h-full object-contain drop-shadow-2xl z-20 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style="transform-origin: 50% 50%;">
+
+                <!-- Papeleta emergiendo DESDE EL INTERIOR entre ambas mitades -->
+                <div id="fortune-paper"
+                    class="relative z-10 w-[88%] bg-[#FFFDF7] border-y-4 border-wuwei-red shadow-[0_20px_50px_rgba(0,0,0,0.5)] px-5 py-5 text-center transform scale-50 translate-y-4 opacity-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none">
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-wuwei-red mb-1.5">
+                        五味 WUWEI
+                    </span>
+                    <p id="fortune-message-text" class="font-serif text-base sm:text-lg font-bold text-stone-900 leading-relaxed"></p>
+                    <button type="button" onclick="closeFortuneCookie()"
+                        class="mt-4 px-5 py-2 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark text-white text-xs font-bold tracking-wide transition-colors cursor-pointer">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Indicación sutil que cambia según el paso -->
+            <p id="fortune-tap-hint" class="mt-2 text-xs sm:text-sm font-medium text-white/85 tracking-wide animate-pulse">
+                Toca la pantalla para agrietar la galleta
+            </p>
+        </div>
     </div>
 
     <!-- =====================================================================
@@ -2938,6 +3042,10 @@
                 closeNavMenu(true);
                 return;
             }
+            if (isFortuneModalOpen()) {
+                closeFortuneCookie(true);
+                return;
+            }
 
             // 3. Si no había pop-ups abiertos, navegar entre vistas normalmente
             const viewFromHash = window.location.hash.replace('#', '') || 'home';
@@ -3338,11 +3446,244 @@
             slides[activeSlide].classList.add('opacity-100');
         }
 
+        // -----------------------------------------------------------------
+        // 9. EASTER EGG: GALLETA DE LA SUERTE
+        // -----------------------------------------------------------------
+        const FORTUNE_MESSAGES = {
+            es: [
+                "La verdadera armonía nace cuando los cinco sabores se encuentran en la misma mesa.",
+                "Hoy es un buen día para probar algo nuevo de la carta.",
+                "Wuwei (五味): actúa sin prisa, disfruta cada bocado.",
+                "Una buena conversación siempre sabe mejor acompañada de dim sum recién hecho.",
+                "La suerte favorece a quienes comparten el último rollito primavera.",
+                "El equilibrio perfecto entre dulce, ácido, salado, amargo y picante te espera hoy."
+            ],
+            en: [
+                "True harmony begins when all five flavors meet at the same table.",
+                "Today is a great day to try something new from the menu.",
+                "Wuwei (五味): act without rush, savor every bite.",
+                "Good conversation always tastes better with freshly steamed dim sum.",
+                "Fortune favors those who share the last spring roll.",
+                "The perfect balance of sweet, sour, salty, bitter, and spicy awaits you today."
+            ],
+            fr: [
+                "La véritable harmonie naît lorsque les cinq saveurs se réunissent à la même table.",
+                "Aujourd'hui est un jour idéal pour découvrir un nouveau plat de la carte.",
+                "Wuwei (五味) : agissez sans hâte, savourez chaque bouchée.",
+                "Une belle conversation est toujours meilleure autour de dim sum tout juste préparés.",
+                "La chance sourit à ceux qui partagent le dernier rouleau de printemps.",
+                "L'équilibre parfait entre sucré, acide, salé, amer et épicé vous attend aujourd'hui."
+            ],
+            zh: [
+                "五味调和，人间至味，愿今日美食带给你好心情。",
+                "今天是个尝试菜单上新菜品的好日子。",
+                "无为而治，五味俱全，慢慢品味每一口佳肴。",
+                "热气腾腾的点心，最适合与挚友一同分享。",
+                "好运常伴懂得分享最后一只春卷的人。",
+                "酸、甜、苦、辣、咸的完美平衡，今日与你相逢。"
+            ]
+        };
+
+        const FORTUNE_UI = {
+            es: {
+                hint1: "Toca la pantalla para agrietar la galleta",
+                hint2: "Toca otra vez para abrirla",
+                close: "Cerrar"
+            },
+            en: {
+                hint1: "Tap the screen to crack the cookie",
+                hint2: "Tap again to open it",
+                close: "Close"
+            },
+            fr: {
+                hint1: "Touchez l'écran pour fissurer le biscuit",
+                hint2: "Touchez encore pour l'ouvrir",
+                close: "Fermer"
+            },
+            zh: {
+                hint1: "点击屏幕掰裂幸运饼干",
+                hint2: "再次点击打开饼干",
+                close: "关闭"
+            }
+        };
+
+        function isFortuneModalOpen() {
+            const modal = document.getElementById('fortune-modal');
+            return modal && !modal.classList.contains('pointer-events-none');
+        }
+
+        // 0 = entera (galleta2), 1 = agrietada (up + down unidas), 2 = partida y abierta
+        let fortuneStep = 0;
+        let fortunePaperTimer = null;
+
+        function spawnCookieCrumbs(count = 8) {
+            const container = document.getElementById('fortune-crumbs');
+            if (!container) return;
+            container.innerHTML = '';
+
+            for (let i = 0; i < count; i++) {
+                const crumb = document.createElement('span');
+                crumb.className = 'fortune-crumb';
+
+                // Punto de nacimiento a lo largo de la grieta vertical (28% a 72% de alto)
+                const startY = 10 + Math.random() * 55;
+                const startX = 48 + Math.random() * 4;
+
+                const size = 5 + Math.random() * 6;
+                const tx = (Math.random() - 0.5) * 180;
+                const ty = -20 + Math.random() * 140;
+                const rot = (Math.random() - 0.5) * 360;
+
+                crumb.style.top = `${startY}%`;
+                crumb.style.left = `${startX}%`;
+                crumb.style.width = `${size}px`;
+                crumb.style.height = `${size * 0.75}px`;
+                crumb.style.setProperty('--tx', `${tx}px`);
+                crumb.style.setProperty('--ty', `${ty}px`);
+                crumb.style.setProperty('--rot', `${rot}deg`);
+                container.appendChild(crumb);
+            }
+        }
+
+        function openFortuneCookie() {
+            const modal = document.getElementById('fortune-modal');
+            const stage = document.getElementById('fortune-cookie-stage');
+            const wholeImg = document.getElementById('fortune-whole');
+            const layerUp = document.getElementById('fortune-layer-up');
+            const layerDown = document.getElementById('fortune-layer-down');
+            const glow = document.getElementById('fortune-glow');
+            const crumbs = document.getElementById('fortune-crumbs');
+            const hint = document.getElementById('fortune-tap-hint');
+            const paper = document.getElementById('fortune-paper');
+            const msgEl = document.getElementById('fortune-message-text');
+            const closeBtn = paper?.querySelector('button');
+            if (!modal || isFortuneModalOpen()) return;
+
+            clearTimeout(fortunePaperTimer);
+
+            // 1. Apagar transiciones temporalmente para reiniciar al instante sin animación inversa
+            [layerUp, layerDown, paper, glow].forEach(el => { if (el) el.style.transition = 'none'; });
+
+            wholeImg.classList.remove('hidden');
+            layerUp.classList.add('hidden');
+            layerDown.classList.add('hidden');
+            layerUp.style.transform = 'translate(0, 0) rotate(0deg)';
+            layerDown.style.transform = 'translate(0, 0) rotate(0deg)';
+
+            glow.classList.add('scale-0', 'opacity-0');
+            glow.classList.remove('scale-110', 'opacity-100');
+            if (crumbs) crumbs.innerHTML = '';
+
+            paper.classList.add('scale-50', 'translate-y-4', 'opacity-0', 'pointer-events-none');
+            paper.classList.remove('scale-100', 'translate-y-0', 'opacity-100', 'z-30');
+            if (msgEl) msgEl.textContent = '';
+
+            void layerUp.offsetWidth;
+            [layerUp, layerDown, paper, glow].forEach(el => { if (el) el.style.transition = ''; });
+
+            // 2. Preparar estado inicial (paso 0)
+            fortuneStep = 0;
+            stage.classList.remove('animate-cookie-crack', 'scale-100');
+            stage.classList.add('scale-50');
+
+            const ui = FORTUNE_UI[currentLang] || FORTUNE_UI.es;
+            hint.textContent = ui.hint1;
+            hint.classList.remove('hidden');
+            if (closeBtn) closeBtn.textContent = ui.close;
+
+            // 3. Oscurecer fondo y centrar ampliando galleta2.png
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.classList.add('overflow-hidden');
+            requestAnimationFrame(() => {
+                stage.classList.remove('scale-50');
+                stage.classList.add('scale-100');
+            });
+
+            pushOverlayHistory('fortune');
+        }
+
+        function handleFortuneScreenClick(event) {
+            const stage = document.getElementById('fortune-cookie-stage');
+            const wholeImg = document.getElementById('fortune-whole');
+            const layerUp = document.getElementById('fortune-layer-up');
+            const layerDown = document.getElementById('fortune-layer-down');
+            const glow = document.getElementById('fortune-glow');
+            const hint = document.getElementById('fortune-tap-hint');
+            const paper = document.getElementById('fortune-paper');
+            const msgEl = document.getElementById('fortune-message-text');
+            const ui = FORTUNE_UI[currentLang] || FORTUNE_UI.es;
+
+            // Si ya está abierta (paso 2) y pulsan en el fondo oscuro (fuera de la papeleta), cerrar
+            if (fortuneStep === 2) {
+                if (event.target === document.getElementById('fortune-modal')) {
+                    closeFortuneCookie();
+                }
+                return;
+            }
+
+            // PRIMER CLIC (Paso 0 -> Paso 1): Mostrar galleta agrietada (layer up + layer down unidas)
+            if (fortuneStep === 0) {
+                fortuneStep = 1;
+                wholeImg.classList.add('hidden');
+                layerUp.classList.remove('hidden');
+                layerDown.classList.remove('hidden');
+
+                // Pequeño temblor de crujido inicial
+                stage.classList.remove('animate-cookie-crack');
+                void stage.offsetWidth;
+                stage.classList.add('animate-cookie-crack');
+                spawnCookieCrumbs(50)
+
+                hint.textContent = ui.hint2;
+                return;
+            }
+
+            // SEGUNDO CLIC (Paso 1 -> Paso 2): Partir las dos capas con rotación y sacar la papeleta
+            if (fortuneStep === 1) {
+                fortuneStep = 2;
+
+                const pool = FORTUNE_MESSAGES[currentLang] || FORTUNE_MESSAGES.es;
+                const randomMsg = pool[Math.floor(Math.random() * pool.length)];
+                if (msgEl) msgEl.textContent = `“${randomMsg}”`;
+
+                hint.classList.add('hidden');
+                stage.classList.remove('animate-cookie-crack');
+                void stage.offsetWidth;
+                stage.classList.add('animate-cookie-crack');
+                spawnCookieCrumbs(50);
+
+                // Resplandor dorado interior
+                glow.classList.remove('scale-0', 'opacity-0');
+                glow.classList.add('scale-110', 'opacity-100');
+
+                // Separación y rotación de las capas superior e inferior dejando espacio al mensaje
+                layerUp.style.transform = 'translateX(80px) rotate(20deg)';
+                layerDown.style.transform = 'translateX(-80px) rotate(-20deg)';
+
+                // Emerger la papeleta desde el centro
+                fortunePaperTimer = setTimeout(() => {
+                    paper.classList.remove('scale-50', 'translate-y-4', 'opacity-0', 'pointer-events-none');
+                    paper.classList.add('scale-100', 'translate-y-0', 'opacity-100', 'z-30');
+                }, 160);
+            }
+        }
+
+        function closeFortuneCookie(fromPopstate = false) {
+            const modal = document.getElementById('fortune-modal');
+            if (!modal || !isFortuneModalOpen()) return;
+
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('overflow-hidden');
+            popOverlayHistory('fortune', fromPopstate);
+            clearTimeout(fortunePaperTimer);
+        }
+
         // Listener globar para mayor accesibilidad
         setInterval(rotateHeroSlides, 6000);
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                closeFortuneCookie();
                 closeCartModal();
                 closeLegalModal();
                 closeNavMenu();
