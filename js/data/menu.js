@@ -87,8 +87,6 @@ const MENU_CATEGORIES = [
             {
                 id: "ensalada-mango",
                 img: "Imagenes/Platos/ensalada mango.png",
-                modalScale: 1.2,
-                modalOffsetY: -10,
                 nameEs: "Ensalada de mango estilo Thai",
                 name: { es: "Ensalada de mango estilo Thai", en: "Thai mango salad", fr: "Salade de mangue style Thaï", zh: "泰式鲜虾芒果沙拉" },
                 desc: { es: "Langostinos, mango, zanahorias, pepino, tomates cherry, cilantro y limón", en: "Prawns, mango, carrots, cucumber, cherry tomatoes, cilantro, and lemon", fr: "Crevettes, mangue, carottes, concombre, tomates cerises, coriandre et citron", zh: "大虾、芒果、胡萝卜、黄瓜、樱桃番茄、香菜与青柠" },
@@ -98,8 +96,6 @@ const MENU_CATEGORIES = [
             {
                 id: "brochetas-ternera",
                 img: "Imagenes/Platos/brochetas.png",
-                modalScale: 0.8,
-                modalOffsetY: 0,
                 nameEs: "Brochetas de ternera (2 ud.)",
                 name: { es: "Brochetas de ternera (2 ud.)", en: "Beef skewers (2 pcs)", fr: "Brochettes de bœuf (2 pcs)", zh: "牛肉串 (2串)" },
                 desc: { es: "Brochetas de entrecot de ternera con especias", en: "Beef ribeye skewers with spices", fr: "Brochettes d'entrecôte de bœuf aux épices", zh: "秘制香料烤牛肋眼肉串" },
@@ -109,8 +105,6 @@ const MENU_CATEGORIES = [
             {
                 id: "brochetas-cordero",
                 img: "Imagenes/Platos/brochetas.png",
-                modalScale: 0.8,
-                modalOffsetY: 0,
                 nameEs: "Brochetas de cordero (2 ud.)",
                 name: { es: "Brochetas de cordero (2 ud.)", en: "Lamb skewers (2 pcs)", fr: "Brochettes d'agneau (2 pcs)", zh: "羊肉串 (2串)" },
                 desc: { es: "Brochetas de cordero con especias", en: "Lamb skewers with spices", fr: "Brochettes d'agneau aux épices", zh: "传统香料烤羊肉串" },
@@ -207,8 +201,6 @@ const MENU_CATEGORIES = [
             {
                 id: "rollitos-pollo",
                 img: "Imagenes/Platos/rollitos primavera.png",
-                modalScale: 1.2,
-                modalOffsetY: -10,
                 nameEs: "Rollitos primavera de pollo (3 ud.)",
                 name: { es: "Rollitos primavera de pollo (3 ud.)", en: "Chicken spring roll (3 pcs)", fr: "Rouleaux de printemps au poulet (3 pcs)", zh: "鸡肉春卷 (3个)" },
                 desc: { es: "Rollitos rellenos de pollo, col, shiitake, brotes de bambú y Vermicelli", en: "Rolls filled with chicken, cabbage, shiitake mushrooms, bamboo shoots, and Vermicelli", fr: "Rouleaux farcis au poulet, chou, shiitake, pousses de bambou et vermicelles", zh: "鸡丝包菜香菇竹笋粉丝春卷" },
@@ -218,8 +210,6 @@ const MENU_CATEGORIES = [
             {
                 id: "rollitos-verduras",
                 img: "Imagenes/Platos/rollitos primavera.png",
-                modalScale: 1.2,
-                modalOffsetY: -10,
                 nameEs: "Rollitos primavera de verduras (3 ud.)",
                 name: { es: "Rollitos primavera de verduras (3 ud.)", en: "Vegetable spring roll (3 pcs)", fr: "Rouleaux de printemps aux légumes (3 pcs)", zh: "素春卷 (3个)" },
                 desc: { es: "Rollitos rellenos de col, shiitake, brotes de bambú y Vermicelli", en: "Rolls filled with cabbage, shiitake mushrooms, bamboo shoots, and Vermicelli", fr: "Rouleaux farcis au chou, shiitake, pousses de bambou et vermicelles", zh: "包菜香菇竹笋粉丝素春卷" },
@@ -279,8 +269,6 @@ const MENU_CATEGORIES = [
             {
                 id: "pollo-thai",
                 img: "Imagenes/Platos/pollo frito thai.png",
-                modalScale: 1.3,
-                modalOffsetY: -40,
                 nameEs: "Pollo frito estilo Thai",
                 name: { es: "Pollo frito estilo Thai", en: "Thai fried chicken", fr: "Poulet frit style Thaï", zh: "泰式香茅炸鸡" },
                 desc: { es: "Pollo frito con lemongrass y hojas de limón", en: "Fried chicken with lemongrass and lime leaves", fr: "Poulet frit à la citronnelle et feuilles de combava", zh: "香茅与柠檬叶风味泰式炸鸡" },
@@ -299,8 +287,6 @@ const MENU_CATEGORIES = [
             {
                 id: "pollo-sichuan",
                 img: "Imagenes/Platos/pollo sichuan.png",
-                modalScale: 1.2,
-                modalOffsetY: -10,
                 nameEs: "Pollo picante Sichuan",
                 name: { es: "Pollo picante Sichuan", en: "Sichuan spicy chicken", fr: "Poulet épicé du Sichuan", zh: "川味辣子鸡" },
                 desc: { es: "Pollo salteado con guindillas secas", en: "Stir-fried chicken with dried chilli", fr: "Poulet sauté aux piments séchés", zh: "干辣椒花椒爆炒川式辣子鸡" },
@@ -359,8 +345,6 @@ const MENU_CATEGORIES = [
             {
                 id: "massaman-pato",
                 img: "Imagenes/Platos/masanma pato.png",
-                modalScale: 1.3,
-                modalOffsetY: -10,
                 nameEs: "Massaman curry pato",
                 name: { es: "Massaman curry pato", en: "Massaman curry duck", fr: "Curry Massaman au canard", zh: "泰式玛莎曼咖喱鸭" },
                 desc: { es: "Curry picante con pato, cacahuetes y patatas en dados", en: "Spicy curry with duck, peanuts and diced potatoes", fr: "Curry épicé au canard, cacahuètes et pommes de terre en dés", zh: "香浓玛莎曼咖喱鸭配花生与土豆丁" },
@@ -387,8 +371,6 @@ const MENU_CATEGORIES = [
             },
             {
                 id: "solomillo-wok",
-                modalScale: 1.3,
-                modalOffsetY: -10,
                 img: "Imagenes/Platos/ternera a la plancha.png",
                 nameEs: "Solomillo de ternera al WOK",
                 name: { es: "Solomillo de ternera al WOK", en: "Beef sirloin stir-fried in WOK", fr: "Filet de bœuf sauté au WOK", zh: "铁板牛柳" },
@@ -407,8 +389,6 @@ const MENU_CATEGORIES = [
             },
             {
                 id: "pato-pekin",
-                modalScale: 1.6,
-                modalOffsetY: -40,
                 img: "Imagenes/Platos/pato pekin.png",
                 nameEs: "Pato Pekín",
                 name: { es: "Pato Pekín", en: "Peking duck", fr: "Canard laqué de Pékin", zh: "北京烤鸭" },
@@ -434,8 +414,6 @@ const MENU_CATEGORIES = [
             {
                 id: "langostinos-sal-pimienta",
                 img: "Imagenes/Platos/langostinos salpimienta.png",
-                modalScale: 1.2,
-                modalOffsetY: -10,
                 nameEs: "Langostinos con sal y pimienta",
                 name: { es: "Langostinos con sal y pimienta", en: "Salt & pepper prawns", fr: "Crevettes sel et poivre", zh: "椒盐大虾" },
                 desc: { es: "Langostinos rebozados con sal y pimienta", en: "Crispy shrimps with salt and pepper", fr: "Crevettes croustillantes au sel et poivre", zh: "香酥椒盐大虾" },
@@ -457,8 +435,6 @@ const MENU_CATEGORIES = [
             {
                 id: "langostinos-albahaca",
                 img: "Imagenes/Platos/langostinos pimienta.png",
-                modalScale: 1.2,
-                modalOffsetY: -10,
                 nameEs: "Langostinos con pimienta y albahaca",
                 name: { es: "Langostinos con pimienta y albahaca", en: "Pepper & basil prawns", fr: "Crevettes au poivre et basilic", zh: "九层塔胡椒炒大虾" },
                 desc: { es: "Langostinos salteados con pimienta y albahaca", en: "Shrimp stir-fried with pepper and basil", fr: "Crevettes sautées au poivre et basilic frais", zh: "黑胡椒与新鲜罗勒叶爆炒大虾" },
@@ -468,22 +444,12 @@ const MENU_CATEGORIES = [
             {
                 id: "lubina-vapor",
                 img: "Imagenes/Platos/lubina al vapor.png",
-                modalScale: 1.3,
-                modalOffsetY: -10,
                 nameEs: "Lubina al vapor",
                 name: { es: "Lubina al vapor", en: "Steamed sea bass", fr: "Bar à la vapeur", zh: "清蒸鲈鱼" },
                 desc: { es: "Lubina al vapor con soja y cebollino", en: "Sea bass steamed with soy sauce and chives", fr: "Bar vapeur à la sauce soja et ciboulette", zh: "港式蒸鱼豉油葱丝清蒸鲈鱼" },
                 allergens: [1, 8, 10, 18],
                 variants: [{ label: { es: "Normal", en: "Regular", fr: "Normal", zh: "标准" }, labelEs: "", price: 24.00 }]
             },
-            {
-                id: "pescado-thai",
-                nameEs: "Pescado frito al estilo thai",
-                name: { es: "Pescado frito al estilo thai", en: "Thai fried fish", fr: "Poisson frit style Thaï", zh: "泰式香茅炸鲈鱼" },
-                desc: { es: "Lubina frita con lemongrass y hojas de limón", en: "Fried sea bass with lemongrass and lime leaves", fr: "Bar frit à la citronnelle et feuilles de combava", zh: "香茅柠檬叶酥炸海鲈鱼" },
-                allergens: [1, 8, 18],
-                variants: [{ label: { es: "Normal", en: "Regular", fr: "Normal", zh: "标准" }, labelEs: "", price: 25.00 }]
-            }
         ]
     },
     {
@@ -566,8 +532,6 @@ const MENU_CATEGORIES = [
             {
                 id: "pad-krapow",
                 img: "Imagenes/Platos/pad krapow.png",
-                modalScale: 1.2,
-                modalOffsetY: -10,
                 nameEs: "Pad Krapow",
                 name: { es: "Pad Krapow", en: "Pad Krapow", fr: "Pad Krapow", zh: "泰式打抛牛肉饭" },
                 desc: { es: "Arroz acompañado con un huevo a la plancha y un salteado de solomillo picado y albahaca", en: "Rice accompanied with a fried egg and stir-fried minced sirloin and basil", fr: "Riz accompagné d'un œuf au plat et filet de bœuf haché sauté au basilic", zh: "罗勒叶炒碎牛柳配煎蛋与香米饭" },
