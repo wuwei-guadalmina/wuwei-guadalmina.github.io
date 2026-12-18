@@ -14,6 +14,8 @@ function isRestaurantOpen() {
 }
 
 function navigateTo(view, saveHistory = true) {
+    document.querySelectorAll('.tap-pop').forEach(el => el.classList.remove('tap-pop'));
+    
     // 1. Ocultar todas las vistas
     document.querySelectorAll('.view-section').forEach(section => {
         section.classList.add('hidden');

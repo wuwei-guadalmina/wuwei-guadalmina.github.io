@@ -309,7 +309,7 @@ function renderItemActionControl(itemId, variantIdx) {
 
     if (qty <= 0) {
         return `
-            <button type="button" onclick="addToCart('${itemId}')" class="h-8 inline-flex items-center justify-center gap-1 px-3.5 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:scale-95 text-white text-xs font-bold shadow-xs transition-all">
+            <button type="button" onclick="addToCart('${itemId}')" class="h-8 inline-flex items-center justify-center gap-1 px-3.5 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:bg-wuwei-redDark active:scale-95 text-white text-xs font-bold shadow-xs transition-all">
                 <span>+</span>
                 <span>${I18N[currentLang].addBtn}</span>
             </button>
@@ -318,9 +318,9 @@ function renderItemActionControl(itemId, variantIdx) {
 
     return `
         <div class="h-8 inline-flex items-center justify-between bg-wuwei-red text-white rounded-xl px-1 shadow-xs overflow-hidden">
-            <button type="button" onclick="changeCartQty('${cartKey}', -1)" class="w-7 h-6 rounded-lg hover:bg-wuwei-redDark active:scale-95 flex items-center justify-center font-bold text-sm transition-colors" aria-label="Disminuir cantidad">−</button>
+            <button type="button" onclick="changeCartQty('${cartKey}', -1)" class="w-7 h-6 rounded-lg hover:bg-wuwei-redDark active:bg-wuwei-redDark active:scale-95 flex items-center justify-center font-bold text-sm transition-colors" aria-label="Disminuir cantidad">−</button>
             <span class="min-w-[1.5rem] text-center text-xs font-bold select-none">${qty}</span>
-            <button type="button" onclick="changeCartQty('${cartKey}', 1)" class="w-7 h-6 rounded-lg hover:bg-wuwei-redDark active:scale-95 flex items-center justify-center font-bold text-sm transition-colors" aria-label="Aumentar cantidad">+</button>
+            <button type="button" onclick="changeCartQty('${cartKey}', 1)" class="w-7 h-6 rounded-lg hover:bg-wuwei-redDark active:bg-wuwei-redDark active:scale-95 flex items-center justify-center font-bold text-sm transition-colors" aria-label="Aumentar cantidad">+</button>
         </div>
     `;
 }
@@ -380,24 +380,37 @@ function openDishModal(itemId) {
     const allergensEl = document.getElementById('dish-modal-allergens');
     const footerEl = document.getElementById('dish-modal-footer');
 
-    // 1. Imagen HD .webp con fallback automático a la imagen normal
+    // 1. Mostrar miniatura ya cargada al instante y cambiar a HD en segundo plano
     if (item.img) {
         imgBox.classList.remove('hidden');
         imgEl.alt = item.name[currentLang] || item.name.es;
 
-        // Ajuste individual de escala y desplazamiento vertical
         const scale = item.modalScale ?? 1;
         const offsetY = item.modalOffsetY ?? 0;
-        imgEl.style.transform = `translateY(${offsetY}px) scale(${scale})`;
+        imgEl.style.transform = `translateY(${offsetY}px) scale(${scale}) translateZ(0)`;
+        imgEl.style.opacity = '1';
 
-        imgEl.onerror = () => {
-            imgEl.onerror = null;
-            imgEl.src = item.img;
+        const hdSrc = getHighResDishImg(item.img);
+        imgEl.setAttribute('data-current-src', hdSrc);
+
+        // Paso A: Ponemos al instante la imagen normal que YA está en caché
+        // (No hay espera, ni foto del plato anterior, ni aparición de golpe)
+        imgEl.src = item.img;
+
+        // Paso B: Cargamos la versión HD .webp en memoria y la cambiamos al estar lista
+        const hdLoader = new Image();
+        hdLoader.onload = () => {
+            // Solo cambiamos si el usuario sigue viendo este mismo plato
+            if (imgEl.getAttribute('data-current-src') === hdSrc) {
+                imgEl.src = hdSrc;
+            }
         };
-        imgEl.src = getHighResDishImg(item.img);
+        hdLoader.src = hdSrc;
     } else {
         imgBox.classList.add('hidden');
         imgEl.style.transform = '';
+        imgEl.removeAttribute('data-current-src');
+        imgEl.removeAttribute('src');
     }
 
     // 2. Título y descripción
@@ -493,7 +506,7 @@ function renderDishModalFooter(itemId) {
 
     if (currentView !== 'takeaway') {
         footerEl.innerHTML = `
-                    <button type="button" onclick="closeDishModal()" class="w-full h-11 px-5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm transition-colors flex items-center justify-center">
+                    <button type="button" onclick="closeDishModal()" class="w-full h-11 px-5 rounded-xl bg-stone-900 hover:bg-stone-800 active:bg-stone-800 active:scale-95 text-white font-semibold text-sm transition-colors flex items-center justify-center">
                         ${I18N[currentLang].legalCloseBtn}
                     </button>
                 `;
@@ -506,18 +519,18 @@ function renderDishModalFooter(itemId) {
     const currentQty = entry ? entry.qty : 0;
 
     const actionHtml = currentQty === 0
-        ? `<button type="button" onclick="addToCart('${itemId}')" class="flex-1 min-w-0 h-11 px-4 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap">
+        ? `<button type="button" onclick="addToCart('${itemId}')" class="flex-1 min-w-0 h-11 px-4 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:bg-wuwei-redDark active:scale-95 text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap">
             <span>+</span>
             <span>${I18N[currentLang].addBtn}</span>
         </button>`
         : `<div class="flex-1 min-w-0 h-11 flex items-center justify-between bg-wuwei-red text-white rounded-xl px-2 shadow-sm">
-            <button type="button" onclick="changeCartQty('${cartKey}', -1)" class="w-9 h-8 rounded-lg hover:bg-wuwei-redDark flex items-center justify-center font-bold text-lg transition-colors" aria-label="Disminuir cantidad">−</button>
+            <button type="button" onclick="changeCartQty('${cartKey}', -1)" class="w-9 h-8 rounded-lg hover:bg-wuwei-redDark active:bg-wuwei-redDark active:scale-95 flex items-center justify-center font-bold text-lg transition-colors" aria-label="Disminuir cantidad">−</button>
             <span class="font-bold text-base px-2 select-none">${currentQty}</span>
-            <button type="button" onclick="changeCartQty('${cartKey}', 1)" class="w-9 h-8 rounded-lg hover:bg-wuwei-redDark flex items-center justify-center font-bold text-lg transition-colors" aria-label="Aumentar cantidad">+</button>
+            <button type="button" onclick="changeCartQty('${cartKey}', 1)" class="w-9 h-8 rounded-lg hover:bg-wuwei-redDark active:bg-wuwei-redDark active:scale-95 flex items-center justify-center font-bold text-lg transition-colors" aria-label="Aumentar cantidad">+</button>
         </div>`;
 
     footerEl.innerHTML = `
-        <button type="button" onclick="closeDishModal()" class="h-11 px-5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm transition-colors flex items-center justify-center shrink-0">
+        <button type="button" onclick="closeDishModal()" class="h-11 px-5 rounded-xl bg-stone-900 hover:bg-stone-800 active:bg-stone-800 active:scale-95 text-white font-semibold text-sm transition-colors flex items-center justify-center shrink-0">
             ${I18N[currentLang].legalCloseBtn}
         </button>
         ${actionHtml}
