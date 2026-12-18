@@ -74,3 +74,28 @@ document.addEventListener('click', (e) => {
         }
     }
 });
+
+// Para que active: funcione correctamente en iOS
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('button');
+    if (
+        !btn ||
+        btn.classList.contains('pan-fortune-trigger') ||
+        btn.closest('#fullscreen-nav-menu') ||
+        btn.id === 'floating-nav-btn'
+    ) {
+        return;
+    }
+
+    btn.classList.remove('tap-pop');
+    void btn.offsetWidth;
+    btn.classList.add('tap-pop');
+
+    // Limpieza garantizada aunque el botón se oculte antes de terminar los 200ms
+    clearTimeout(btn._tapPopTimer);
+    btn._tapPopTimer = setTimeout(() => {
+        btn.classList.remove('tap-pop');
+    }, 220);
+}, { passive: true });
