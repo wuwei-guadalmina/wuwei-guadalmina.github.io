@@ -68,6 +68,9 @@
 
     <script>
         tailwind.config = {
+            future: {
+                hoverOnlyWhenSupported: true,
+            },
             theme: {
                 extend: {
                     fontFamily: {
@@ -100,7 +103,7 @@
     <header id="main-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent border-b border-transparent">
         <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <button id="btn-back-home" onclick="navigateTo('home')" class="hidden items-center justify-center w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-900 transition-all border border-stone-300" aria-label="Volver al inicio" title="Volver">
+                <button id="btn-back-home" onclick="navigateTo('home')" class="hidden items-center justify-center w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-900 transition-all border border-stone-300" aria-label="Volver al inicio" title="Volver">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
@@ -297,30 +300,30 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 bg-wuwei-red text-white shadow-md rounded-none sm:rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/15">
                     <!-- Botón Carta -->
                     <button onclick="navigateTo('carta')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left hover:bg-wuwei-redDark active:bg-wuwei-redDark transition-colors">
-                        <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <svg class="w-7 h-7 text-white shrink-0 group-hover:translate-x-1 group-active:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                         <div class="flex-1">
-                            <span data-i18n="btnMenu" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Carta</span>
-                            <span data-i18n="btnMenuSub" class="block text-xs text-red-100 mt-0.5">Platos y alérgenos</span>
+                            <span data-i18n="btnMenu" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Carta</span>
+                            <span data-i18n="btnMenuSub" class="block text-xs text-red-100 mt-0.5 group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Platos y alérgenos</span>
                         </div>
                         <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
 
                     <!-- Botón Para llevar -->
                     <button onclick="navigateTo('takeaway')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left hover:bg-wuwei-redDark active:bg-wuwei-redDark transition-colors">
-                        <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <svg class="w-7 h-7 text-white shrink-0 group-hover:translate-x-1 group-active:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                         <div class="flex-1">
-                            <span data-i18n="btnTakeaway" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Para llevar</span>
-                            <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100 mt-0.5">Pedir para recoger</span>
+                            <span data-i18n="btnTakeaway" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Para llevar</span>
+                            <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100 mt-0.5 group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Pedir para recoger</span>
                         </div>
                         <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
 
                     <!-- Botón Reservar -->
                     <button onclick="navigateTo('reservar')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left hover:bg-wuwei-redDark active:bg-wuwei-redDark transition-colors">
-                        <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <svg class="w-7 h-7 text-white shrink-0 group-hover:translate-x-1 group-active:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                         <div class="flex-1">
-                            <span data-i18n="btnReserve" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Reservar</span>
-                            <span data-i18n="btnReserveSub" class="block text-xs text-red-100 mt-0.5">Reserva tu mesa</span>
+                            <span data-i18n="btnReserve" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Reservar</span>
+                            <span data-i18n="btnReserveSub" class="block text-xs text-red-100 mt-0.5 group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Reserva tu mesa</span>
                         </div>
                         <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
@@ -383,7 +386,7 @@
                     <h2 data-i18n="menuTitle" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Nuestra Carta</h2>
                     <p data-i18n="menuSubtitle" class="text-sm text-stone-500 mt-1">Consulta todos nuestros platos, variantes e información de alérgenos.</p>
                 </div>
-                <button onclick="navigateTo('takeaway')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark text-white text-sm font-semibold shadow-xs transition-colors shrink-0">
+                <button onclick="navigateTo('takeaway')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:bg-wuwei-redDark text-white text-sm font-semibold shadow-xs transition-all shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                     <span data-i18n="goOrderTakeaway">Hacer pedido para recoger</span>
                 </button>
@@ -632,7 +635,7 @@
 
                     <!-- Botón de confirmación (Reservar) -->
                     <div class="pt-2">
-                        <button type="submit" id="btn-submit-reservation" class="w-full py-3.5 px-6 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:scale-[0.99] text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
+                        <button type="submit" id="btn-submit-reservation" class="w-full py-3.5 px-6 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             <span data-i18n="btnConfirmReserve">Reservar</span>
                         </button>
@@ -670,7 +673,7 @@
         <!-- Cabecera superior del menú con botón cerrar (X) -->
         <div class="max-w-5xl w-full mx-auto flex items-center justify-between h-12">
             <span class="font-serif font-bold text-xl tracking-wide text-white">五味 WUWEI</span>
-            <button type="button" onclick="closeNavMenu()" aria-label="Cerrar menú" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white flex items-center justify-center transition-all">
+            <button type="button" onclick="closeNavMenu()" aria-label="Cerrar menú" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -679,34 +682,34 @@
 
         <!-- Enlaces principales centrados (Carta, Para llevar, Reservar) -->
         <nav id="fullscreen-nav-content" class="max-w-md w-full mx-auto flex flex-col divide-y divide-white/15 my-auto translate-y-4 transition-transform duration-300 ease-out">
-            <button type="button" onclick="navigateFromMenu('carta')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all active:scale-[0.99]">
+            <button type="button" onclick="navigateFromMenu('carta')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all">
                 <div class="flex items-center gap-4">
-                    <svg class="w-6 h-6 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <svg class="w-6 h-6 text-white/90 shrink-0 group-active:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                     <div>
-                        <span data-i18n="btnMenu" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Carta</span>
-                        <span data-i18n="btnMenuSub" class="block text-xs text-red-100/85 mt-0.5">Platos y alérgenos</span>
+                        <span data-i18n="btnMenu" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Carta</span>
+                        <span data-i18n="btnMenuSub" class="block text-xs text-red-100/85 mt-0.5 group-active:translate-x-1 transition-transform">Platos y alérgenos</span>
                     </div>
                 </div>
                 <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
 
-            <button type="button" onclick="navigateFromMenu('takeaway')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all active:scale-[0.99]">
+            <button type="button" onclick="navigateFromMenu('takeaway')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all">
                 <div class="flex items-center gap-4">
-                    <svg class="w-6 h-6 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <svg class="w-6 h-6 text-white/90 shrink-0 group-active:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                     <div>
-                        <span data-i18n="btnTakeaway" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Para llevar</span>
-                        <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100/85 mt-0.5">Pedir para recoger</span>
+                        <span data-i18n="btnTakeaway" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Para llevar</span>
+                        <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100/85 mt-0.5 group-active:translate-x-1 transition-transform">Pedir para recoger</span>
                     </div>
                 </div>
                 <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
 
-            <button type="button" onclick="navigateFromMenu('reservar')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all active:scale-[0.99]">
+            <button type="button" onclick="navigateFromMenu('reservar')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all">
                 <div class="flex items-center gap-4">
-                    <svg class="w-6 h-6 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <svg class="w-6 h-6 text-white/90 shrink-0 group-active:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <div>
-                        <span data-i18n="btnReserve" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Reservar</span>
-                        <span data-i18n="btnReserveSub" class="block text-xs text-red-100/85 mt-0.5">Reserva tu mesa</span>
+                        <span data-i18n="btnReserve" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 group-active:translate-x-1 transition-transform">Reservar</span>
+                        <span data-i18n="btnReserveSub" class="block text-xs text-red-100/85 mt-0.5 group-active:translate-x-1 transition-transform">Reserva tu mesa</span>
                     </div>
                 </div>
                 <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -733,7 +736,7 @@
             <p data-i18n="closedMsg" class="text-sm text-stone-600 leading-relaxed mb-5">
                 Nuestro horario de pedidos para llevar es de martes a domingo de 13:00 a 23:00. Puedes consultar los platos disponibles, pero los pedidos se atienden dentro de ese horario.
             </p>
-            <button onclick="closeTakeawayNotice()" data-i18n="closedBtn" class="w-full py-3 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark text-white font-semibold text-sm transition-colors">
+            <button onclick="closeTakeawayNotice()" data-i18n="closedBtn" class="w-full py-3 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:bg-wuwei-redDark text-white font-semibold text-sm transition-colors">
                 Entendido, ver carta para llevar
             </button>
         </div>
@@ -743,7 +746,7 @@
         BOTÓN HAMBURGUESA FLOTANTE INFERIOR DERECHO
     ====================================================================== -->
     <button type="button" id="floating-nav-btn" onclick="openNavMenu()" aria-label="Abrir menú"
-        class="fixed bottom-3 right-4 z-40 w-13 h-13 p-3.5 rounded-full bg-wuwei-red hover:bg-wuwei-redDark active:scale-95 text-white flex items-center justify-center shadow-xl border border-white/25 transition-all">
+        class="fixed bottom-3 right-4 z-40 w-13 h-13 p-3.5 rounded-full bg-wuwei-red hover:bg-wuwei-redDark text-white flex items-center justify-center shadow-xl border border-white/25 transition-all">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -764,7 +767,7 @@
         </div>
 
         <!-- Botón disparador en la esquina inferior derecha -->
-        <button onclick="toggleCategoryDropdown()" class="flex items-center gap-2 px-4 py-3 rounded-full bg-wuwei-red hover:bg-wuwei-redDark text-white font-bold text-sm shadow-xl border border-red-400/30 transition-all active:scale-95">
+        <button onclick="toggleCategoryDropdown()" class="flex items-center gap-2 px-4 py-3 rounded-full bg-wuwei-red hover:bg-wuwei-redDark text-white font-bold text-sm shadow-xl border border-red-400/30 transition-all">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
             <span data-i18n="indexBtn">Índice</span>
         </button>
@@ -774,7 +777,7 @@
          BARRA FLOTANTE INFERIOR IZQUIERDA DE CARRITO (Solo en "Para llevar")
     ====================================================================== -->
     <div id="floating-cart-bar" class="hidden fixed bottom-5 left-4 z-40">
-        <button id="floating-cart-btn" onclick="openCartModal()" class="flex items-center gap-3 px-4 py-3 rounded-full bg-wuwei-red hover:bg-wuwei-redDark text-white font-bold text-sm shadow-xl border border-red-400/30 transition-transform duration-150 active:scale-95">
+        <button id="floating-cart-btn" onclick="openCartModal()" class="flex items-center gap-3 px-4 py-3 rounded-full bg-wuwei-red hover:bg-wuwei-redDark text-white font-bold text-sm shadow-xl border border-red-400/30 transition-transform duration-150">
             <div class="relative">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                 <span id="cart-badge-count" class="absolute -top-2 -right-2.5 w-5 h-5 rounded-full bg-white text-wuwei-red text-[11px] font-extrabold flex items-center justify-center shadow-xs">0</span>
@@ -852,9 +855,9 @@
          MODAL DE FICHA AMPLIADA DEL PLATO (Blanco uniforme + Plato 3D seguro)
     ====================================================================== -->
     <div id="dish-modal" onclick="if(event.target === this) closeDishModal()"
-        class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
+        class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300 ease-out">
         <div id="dish-modal-panel"
-            class="relative bg-white w-full max-w-lg sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 flex flex-col mt-24 sm:mt-20 max-h-[74vh] sm:max-h-[76vh] translate-y-full sm:translate-y-8 transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
+            class="relative bg-white w-full max-w-lg sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 flex flex-col mt-24 sm:mt-20 max-h-[74vh] sm:max-h-[76vh] translate-y-full sm:translate-y-8 transition-transform duration-300 ease-out">
 
             <!-- Botón cerrar en la esquina superior derecha -->
             <button type="button" onclick="closeDishModal()" aria-label="Cerrar"
@@ -933,7 +936,7 @@
     </div>
 
     <!-- =====================================================================
-        EASTER EGG: GALLETA DE LA SUERTE INTERACTIVA
+         EASTER EGG: GALLETA DE LA SUERTE INTERACTIVA
     ====================================================================== -->
     <div id="fortune-modal" onclick="handleFortuneScreenClick(event)"
         class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 ease-out select-none overflow-hidden">
@@ -971,7 +974,7 @@
                     </span>
                     <p id="fortune-message-text" class="font-serif text-base sm:text-lg font-bold text-stone-900 leading-relaxed"></p>
                     <button type="button" onclick="closeFortuneCookie()"
-                        class="mt-4 px-5 py-2 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark text-white text-xs font-bold tracking-wide transition-colors cursor-pointer">
+                        class="mt-4 px-5 py-2 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:bg-wuwei-redDark text-white text-xs font-bold tracking-wide transition-colors cursor-pointer">
                         Cerrar
                     </button>
                 </div>
