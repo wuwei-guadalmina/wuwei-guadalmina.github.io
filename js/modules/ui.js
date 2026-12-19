@@ -134,21 +134,11 @@ function updateHeaderAppearance() {
     updateLangPill();
 }
 
-function setLanguage(lang) {
+function setLanguage(lang, syncHeader = true) {
     localStorage.setItem('wuwei_lang', lang);
     if (!I18N[lang]) return;
     currentLang = lang;
     document.documentElement.lang = lang;
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        if (btn.dataset.lang === lang) {
-            btn.className = 'lang-btn relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-bold text-white transition-colors duration-200';
-        } else {
-            btn.className = 'lang-btn relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-colors duration-200';
-        }
-    });
-
-    updateLangPill();
 
     const dict = I18N[lang];
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -165,8 +155,12 @@ function setLanguage(lang) {
         }
     });
 
-    updateHeaderAppearance();
-    updateHeaderSubtitle();
+    // Solo actualiza la cabecera y la pastilla si no se lo va a pedir navigateTo() justo después
+    if (syncHeader) {
+        updateHeaderAppearance();
+        updateHeaderSubtitle();
+    }
+
     updateBannerDishes(lang);
     renderAllMenus();
     refreshAllItemLineActions();

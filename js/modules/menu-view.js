@@ -355,14 +355,7 @@ function handleVariantChange(itemId) {
     refreshItemLineAction(itemId);
 }
 
-function changeItemLineQty(itemId, delta) {
-    const variantIdx = getSelectedVariantIdx(itemId);
-    const cartKey = `${itemId}__${variantIdx}`;
-    changeCartQty(cartKey, delta);
-}
-
 // Ficha ampliada
-
 function openDishModal(itemId) {
     const item = findMenuItem(itemId);
     if (!item) return;
@@ -378,7 +371,6 @@ function openDishModal(itemId) {
     const allergensSection = document.getElementById('dish-modal-allergens-section');
     const allergensLabel = document.getElementById('dish-modal-allergens-label');
     const allergensEl = document.getElementById('dish-modal-allergens');
-    const footerEl = document.getElementById('dish-modal-footer');
 
     // 1. Mostrar miniatura ya cargada al instante y cambiar a HD en segundo plano
     if (item.img) {
