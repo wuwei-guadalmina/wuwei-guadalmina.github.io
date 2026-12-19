@@ -1,27 +1,26 @@
 window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
 
 window.addEventListener('DOMContentLoaded', () => {
-    // 1. Inicializar fechas de reserva, estado del carrito y la pastilla de idioma
+    // 1. Inicializar fechas de reserva y estado del carrito
     initReservationDefaults();
     loadCartFromStorage();
     updateCartUI();
-    updateLangPill();
 
-    // 2. Recuperar el idioma guardado (o usar 'es' por defecto) y renderizar la carta una sola vez
+    // 2. Recuperar el idioma guardado (o usar 'es' por defecto) sin recalcular aún la cabecera
     const savedLang = localStorage.getItem('wuwei_lang');
     if (savedLang && I18N[savedLang]) {
-        setLanguage(savedLang);
+        setLanguage(savedLang, false);
     } else {
         renderAllMenus();
         updateBannerDishes('es');
     }
 
-    // 3. Recuperar la vista activa según el hash de la URL (#carta, #takeaway, etc.)
+    // 3. Recuperar la vista activa y navegar (esto ya actualiza cabecera, subtítulo y pastilla UNA sola vez)
     const initialView = window.location.hash.replace('#', '') || 'home';
     history.replaceState({ view: initialView }, '', `#${initialView}`);
     navigateTo(initialView, false);
 
-    // 4. Precarga de las imagenes del easter egg
+    // 4. Precarga de las imágenes del easter egg
     if ('requestIdleCallback' in window) {
         requestIdleCallback(preloadFortuneCookieAssets);
     } else {
@@ -51,15 +50,28 @@ function rotateHeroSlides() {
 setInterval(rotateHeroSlides, 6000);
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeFortuneCookie();
-        closeCartModal();
-        closeLegalModal();
-        closeDishModal();
-        closeNavMenu();
-        closeTakeawayNotice();
+    if (e.key !== 'Escape') return;
+
+    const dropdown = document.getElementById('category-dropdown-list');
+    if (dropdown && !dropdown.classList.contains('hidden')) {
+        dropdown.classList.add('hidden');
+        return;
+    }
+
+    if (!document.getElementById('clear-cart-modal')?.classList.contains('hidden')) {
         closeClearCartModal();
-        document.getElementById('category-dropdown-list')?.classList.add('hidden');
+    } else if (isBottomSheetOpen('cart-modal')) {
+        closeCartModal();
+    } else if (isBottomSheetOpen('legal-modal')) {
+        closeLegalModal();
+    } else if (isBottomSheetOpen('dish-modal')) {
+        closeDishModal();
+    } else if (!document.getElementById('closed-modal')?.classList.contains('hidden')) {
+        closeTakeawayNotice();
+    } else if (isNavMenuOpen()) {
+        closeNavMenu();
+    } else if (isFortuneModalOpen()) {
+        closeFortuneCookie();
     }
 });
 
@@ -89,13 +101,14 @@ document.addEventListener('pointerdown', (e) => {
         return;
     }
 
-    btn.classList.remove('tap-pop');
-    void btn.offsetWidth;
-    btn.classList.add('tap-pop');
+    const animClass = btn.closest('.bg-wuwei-red.divide-y') ? 'tap-pop-flat' : 'tap-pop';
 
-    // Limpieza garantizada aunque el botón se oculte antes de terminar los 200ms
+    btn.classList.remove('tap-pop', 'tap-pop-flat');
+    void btn.offsetWidth;
+    btn.classList.add(animClass);
+
     clearTimeout(btn._tapPopTimer);
     btn._tapPopTimer = setTimeout(() => {
-        btn.classList.remove('tap-pop');
-    }, 220);
+        btn.classList.remove('tap-pop', 'tap-pop-flat');
+    }, 260);
 }, { passive: true });
