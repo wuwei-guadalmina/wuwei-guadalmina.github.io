@@ -150,7 +150,7 @@ const MENU_CATEGORIES = [
                 nameEs: "Yutu bao (2 ud.)",
                 name: { es: "Yutu bao (2 ud.)", en: "Yutu bao (2 pcs)", fr: "Yutu bao (2 pcs)", zh: "玉兔奶黄包 (2个)" },
                 desc: { es: "Panecillos con forma de conejo rellenos de crema dulce de huevo y leche", en: "Rabbit-shaped buns filled with sweet egg and milk custard", fr: "Brioches en forme de lapin fourrées à la crème d'œuf et lait", zh: "萌兔造型香甜奶黄包" },
-                allergens: [1, 2, 3, 16, 18],
+                allergens: [1, 2, 3, 17, 18],
                 variants: [{ label: { es: "Normal", en: "Regular", fr: "Normal", zh: "标准" }, labelEs: "", price: 6.00 }]
             },
             {
