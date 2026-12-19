@@ -4,12 +4,22 @@ button, a {
 
 @keyframes tapPop {
     0%   { transform: scale(1); }
-    40%  { transform: scale(0.92); filter: brightness(0.5); }
+    40%  { transform: scale(0.95); filter: brightness(0.8); }
     100% { transform: scale(1); }
 }
 
 .tap-pop {
     animation: tapPop 0.2s ease-out;
+}
+
+@keyframes tapPopFlat {
+    0%   { background-color: transparent; }
+    40%  { background-color: #7A1F20; } /* wuwei-redDark */
+    100% { background-color: transparent; }
+}
+
+.tap-pop-flat {
+    animation: tapPopFlat 0.25s ease-out;
 }
 
 /* Fuentes de caracteres */
