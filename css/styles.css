@@ -18,7 +18,7 @@ button, a {
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/plus-jakarta-sans-v8-latin-regular.woff2') format('woff2');
+    src: url('../fonts/plus-jakarta-sans-v8-latin-regular.woff2') format('woff2');
 }
 
 @font-face {
@@ -26,7 +26,7 @@ button, a {
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url('fonts/plus-jakarta-sans-v12-latin-500.woff2') format('woff2');
+    src: url('../fonts/plus-jakarta-sans-v12-latin-500.woff2') format('woff2');
 }
 
 @font-face {
@@ -34,7 +34,7 @@ button, a {
     font-style: normal;
     font-weight: 600;
     font-display: swap;
-    src: url('fonts/plus-jakarta-sans-v12-latin-600.woff2') format('woff2');
+    src: url('../fonts/plus-jakarta-sans-v12-latin-600.woff2') format('woff2');
 }
 
 @font-face {
@@ -42,7 +42,7 @@ button, a {
     font-style: normal;
     font-weight: 700;
     font-display: swap;
-    src: url('fonts/plus-jakarta-sans-v12-latin-700.woff2') format('woff2');
+    src: url('../fonts/plus-jakarta-sans-v12-latin-700.woff2') format('woff2');
 }
 
 @font-face {
@@ -50,7 +50,7 @@ button, a {
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url('fonts/noto-serif-sc-v33-latin-500.woff2') format('woff2');
+    src: url('../fonts/noto-serif-sc-v33-latin-500.woff2') format('woff2');
 }
 
 @font-face {
@@ -58,7 +58,7 @@ button, a {
     font-style: normal;
     font-weight: 700;
     font-display: swap;
-    src: url('fonts/noto-serif-sc-v33-latin-700.woff2') format('woff2');
+    src: url('../fonts/noto-serif-sc-v33-latin-700.woff2') format('woff2');
 }
 
 /* Usado para que windows muestre la bandera*/
@@ -67,7 +67,7 @@ button, a {
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('fonts/noto-color-emoji-flags.woff2') format('woff2');
+    src: url('../fonts/noto-color-emoji-flags.woff2') format('woff2');
     unicode-range: U+1f1e6-1f1ee, U+1f1f1-1f1f5, U+1f1f7-1f1fa;
 }
 
