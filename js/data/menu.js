@@ -260,6 +260,7 @@ const MENU_CATEGORIES = [
             },
             {
                 id: "chips-pollo",
+                img: "Imagenes/Platos/chips pollo.png",
                 nameEs: "Chips de pollo",
                 name: { es: "Chips de pollo", en: "Chicken chips", fr: "Filet de poulet croustillant", zh: "香酥鸡排" },
                 desc: { es: "Filete de pollo rebozado", en: "Breaded chicken fillet", fr: "Filet de poulet pané", zh: "黄金脆皮炸鸡排" },
@@ -295,6 +296,7 @@ const MENU_CATEGORIES = [
             },
             {
                 id: "pollo-picante-verduras",
+                img: "Imagenes/Platos/pollo verduras.png",
                 nameEs: "Pollo picante y verduras",
                 name: { es: "Pollo picante y verduras", en: "Spicy chicken & vegetables", fr: "Poulet piquant et légumes", zh: "香辣时蔬炒鸡" },
                 desc: { es: "Pollo salteado con salsa picante y verduras", en: "Stir-fried chicken with spicy sauce and vegetables", fr: "Poulet sauté à la sauce piquante et légumes", zh: "辣酱爆炒鸡肉配时令蔬菜" },
@@ -523,6 +525,7 @@ const MENU_CATEGORIES = [
             },
             {
                 id: "arroz-trufa",
+                img: "Imagenes/Platos/arroz ternera trufa.png",
                 nameEs: "Arroz dorado con solomillo y trufa",
                 name: { es: "Arroz dorado con solomillo y trufa", en: "Beef & truffle golden rice", fr: "Riz doré au filet de bœuf et truffe", zh: "黑松露牛柳炒饭" },
                 desc: { es: "Arroz salteado con solomillo de ternera, cebollino, huevo y trufa", en: "Rice stir-fried with beef sirloin, chives, egg, truffle", fr: "Riz sauté au filet de bœuf, ciboulette, œuf et truffe", zh: "嫩牛柳粒、香葱、鸡蛋与黑松露炒饭" },
@@ -537,6 +540,15 @@ const MENU_CATEGORIES = [
                 desc: { es: "Arroz acompañado con un huevo a la plancha y un salteado de solomillo picado y albahaca", en: "Rice accompanied with a fried egg and stir-fried minced sirloin and basil", fr: "Riz accompagné d'un œuf au plat et filet de bœuf haché sauté au basilic", zh: "罗勒叶炒碎牛柳配煎蛋与香米饭" },
                 allergens: [2, 9, 10, 13, 18],
                 variants: [{ label: { es: "Normal", en: "Regular", fr: "Normal", zh: "标准" }, labelEs: "", price: 18.00 }]
+            },
+            {
+                id: "patatas-fritas",
+                img: "Imagenes/Platos/patatas.png",
+                nameEs: "Patatas fritas",
+                name: { es: "Patatas fritas", en: "Chips", fr: "Frites", zh: "炸薯条"},
+                desc: { es: "Patatas fritas con sal", en: "Salted french fries", fr: "Frites saleés", zh: "加盐炸薯条"},
+                allergens: [],
+                variants: [{ label: { es: "Normal", en: "Regular", fr: "Normal", zh: "标准" }, labelEs: "", price: 5.00 }]
             },
             {
                 id: "arroz-blanco",
